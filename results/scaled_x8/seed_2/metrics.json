@@ -1,0 +1,39 @@
+{
+  "arm": "scaled_x8",
+  "seed": 2,
+  "n_params": 23200,
+  "unique_layers": 4,
+  "effective_depth": 18,
+  "history": [
+    {
+      "epoch": 1,
+      "eval_loss": 2.980314486840166
+    },
+    {
+      "epoch": 2,
+      "eval_loss": 2.9167591548072886
+    },
+    {
+      "epoch": 3,
+      "eval_loss": 2.859279720026589
+    }
+  ],
+  "final_eval_loss": 2.859279720026589,
+  "wall_time_s": 1946.119276046753,
+  "steps": 30114,
+  "processes": 2,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "code_sha256": "d387ffcfda44ad05297152baf00e747e28b60f9b0e619ea009f3376315fe3c37",
+  "data_sha256": {
+    "train": "7b538b8dd9b0215426c7db7ea7bbffbe585e7895c0f5f45041bd3fb5022a6f2e",
+    "validation": "a971d8a0d19ac4b173099766d8a3a9ecb4979eaac5c086aa3ab2d351e215bac6"
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "triton": "3.7.1",
+    "transformers": "5.14.1"
+  }
+}

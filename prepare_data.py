@@ -44,6 +44,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "packed_cache")
     args = parser.parse_args()
+    # Imported here: train.py imports this module and does not need these packages.
     from datasets import load_dataset
     from tokenizers import Tokenizer
 

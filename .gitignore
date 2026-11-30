@@ -12,3 +12,14 @@
 
 __pycache__/
 *.py[cod]
+
+# Final weights of each run; metrics.json is kept.
+*.pt
+
+.ruff_cache/
+
+# Downloaded papers and working notes.
+/research/sources/
+/research/blind_architecture/*
+!/research/blind_architecture/design.md
+!/research/blind_architecture/model.py
