@@ -1,0 +1,34 @@
+{
+  "arm": "ouroboros_hypernet_periln_x8",
+  "seed": 0,
+  "n_params": 39072,
+  "unique_layers": 4,
+  "effective_depth": 18,
+  "history": [
+    {
+      "epoch": 1,
+      "eval_loss": 2.4621351834407896
+    },
+    {
+      "epoch": 2,
+      "eval_loss": 2.3725003913484892
+    }
+  ],
+  "final_eval_loss": 2.3725003913484892,
+  "wall_time_s": 2755.118236541748,
+  "steps": 20076,
+  "processes": 1,
+  "gpus": [
+    "Tesla T4"
+  ],
+  "code_sha256": "f7ae41978cc0d8042420605c2eeebbd3245a1ca30d8349c082ab03b46354acbb",
+  "data_sha256": {
+    "train": "7b538b8dd9b0215426c7db7ea7bbffbe585e7895c0f5f45041bd3fb5022a6f2e",
+    "validation": "a971d8a0d19ac4b173099766d8a3a9ecb4979eaac5c086aa3ab2d351e215bac6"
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "triton": "3.7.1",
+    "transformers": "5.14.1"
+  }
+}

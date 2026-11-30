@@ -1,4 +1,4 @@
-"""Kaggle runs of this project under any Kaggle account (2x T4 per training kernel). KAGGLE.md gives the procedure.
+"""Kaggle runs of this project under any Kaggle account (2x T4 per training kernel).
 
 Names, with OWNER the Kaggle username:
     OWNER/recursion-comparison-src         dataset: the source files
@@ -35,27 +35,24 @@ ROOT = Path(__file__).parent
 BUILD = ROOT / "kaggle_build"
 OUTPUT = ROOT / "kaggle_output"
 PREFIX = "recursion-comparison"
-# The hashed code files (tokenizer/tokenizer.json as its folder), and check.py, speed.py and tokenizer/ in full.
-# check.py compares blind_lcp32_eq with the design's reference model.py, so that file is uploaded too.
+# The hashed code files (triton_kernels/ and tokenizer/ as folders), and check.py, speed.py and tokenizer/ in full.
+# check.py compares lcp32_x4 with the design's reference model.py, so that file is uploaded too.
 SRC_FILES = list(dict.fromkeys([Path(name).parts[0] for name in CODE_FILES]
                                 + ["check.py", "speed.py", "push.py", "tokenizer",
-                                   "research/blind_architecture/model.py"]))
+                                   "research/lcp32/model.py"]))
 # The arms of train.ARMS, listed here so building needs no torch.
 ARMS = ["recursive_x2", "real_6", "recursive_x4", "real_10", "recursive_x8", "real_18", "reinject_x8",
-        "hyperloop_x8", "parcae_x8", "grt_x8", "mesh_x8", "scaled_x8", "periln_x8",
-        "loom_periln_x8", "hypernet_periln_x8", "ouroboros_periln_2ep", "ouroboros_hypernet_periln_2ep",
-        "ouroboros_mixture_periln_eq",
-        "mixture_dca_periln_eq", "mamba3_xielu_dca_eq", "mamba3_xielu_dca_muon_eq", "blind_lcp32_eq"]
-# An arm renamed after its Kaggle run; its kernel keeps the old name.
-KAGGLE_NAMES = {"ouroboros_periln_2ep": "ouroboros_r4_periln_x8_2ep"}
+        "hyperloop_x8", "parcae_x8", "grt_x8", "mesh_x8", "scaled_x8", "periln_x8", "loom_periln_x8",
+        "hypernet_periln_x8", "ouroboros_periln_x8", "ouroboros_hypernet_periln_x8", "ouroboros_mixture_periln_x8",
+        "mixture_dca_periln_x8", "mamba3_xielu_periln_x8", "mamba3_xielu_muon_periln_x8", "lcp32_x4"]
 SEEDS = [0, 1, 2]
 SMOKE_STEPS_PER_EPOCH = 40
-# Pinned because they decide the tokenization. requirements.txt is part of the code SHA-256, so it stays unchanged.
+# Pinned because they decide the tokenization.
 DATA_PACKAGES = ["datasets==5.0.1", "tokenizers==0.22.2"]
 
 
 def kernel_slug(name: str) -> str:
-    return f"{PREFIX}-{KAGGLE_NAMES.get(name, name).replace('_', '-')}"
+    return f"{PREFIX}-{name.replace('_', '-')}"
 
 
 # Each kernel copies the source to /kaggle/working/src: /kaggle/input is read-only, and the scripts write there.
@@ -170,7 +167,7 @@ def build(owner: str, smoke_arms: list[str]) -> None:
     for name in SRC_FILES:
         path = ROOT / name
         if path.is_dir():
-            shutil.copytree(path, src / name)
+            shutil.copytree(path, src / name, ignore=shutil.ignore_patterns("__pycache__"))
         else:
             (src / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(path, src / name)
@@ -186,9 +183,10 @@ def build(owner: str, smoke_arms: list[str]) -> None:
 
 def require_local_imports(src: Path) -> None:
     """Raises if a source file imports a project module that src lacks, which would fail only on Kaggle."""
-    project = {path.stem for path in ROOT.glob("*.py")}
-    present = {path.stem for path in src.glob("*.py")}
-    for path in sorted(src.glob("*.py")):
+    packages = {path.parent.name for path in ROOT.glob("*/__init__.py")}
+    project = {path.stem for path in ROOT.glob("*.py")} | packages
+    present = {path.stem for path in src.glob("*.py")} | {path.parent.name for path in src.glob("*/__init__.py")}
+    for path in sorted(src.rglob("*.py")):
         modules = set()
         for node in ast.walk(ast.parse(path.read_text())):
             if isinstance(node, ast.Import):
@@ -198,6 +196,10 @@ def require_local_imports(src: Path) -> None:
         missing = sorted((modules & project) - present)
         if len(missing) > 0:
             raise RuntimeError(f"{path.name} imports {missing}, which SRC_FILES does not upload")
+    unhashed = sorted({str(path.relative_to(ROOT)) for name in packages for path in (ROOT / name).glob("*.py")}
+                      - set(CODE_FILES))
+    if len(unhashed) > 0:
+        raise RuntimeError(f"provenance.CODE_FILES lacks {unhashed}")
 
 
 def api() -> KaggleApi:
@@ -214,7 +216,7 @@ def own_username() -> str:
 def dataset_ready(kaggle_api: KaggleApi, ref: str) -> bool:
     try:
         return "ready" in str(kaggle_api.dataset_status(ref)).lower()
-    except Exception:
+    except Exception:  # the API raises for a dataset that does not exist yet
         return False
 
 
@@ -222,9 +224,12 @@ def push_src(owner: str) -> None:
     kaggle_api = api()
     ref = f"{owner}/{PREFIX}-src"
     if dataset_ready(kaggle_api, ref):
-        print(kaggle_api.dataset_create_version(str(BUILD / "src"), "update", dir_mode="zip", quiet=True))
+        result = kaggle_api.dataset_create_version(str(BUILD / "src"), "update", dir_mode="zip", quiet=True)
     else:
-        print(kaggle_api.dataset_create_new(str(BUILD / "src"), public=False, dir_mode="zip", quiet=True))
+        result = kaggle_api.dataset_create_new(str(BUILD / "src"), public=False, dir_mode="zip", quiet=True)
+    print(result)
+    if getattr(result, "error", None) or str(getattr(result, "status", "")).lower() != "ok":
+        raise RuntimeError(f"upload of {ref} failed: {result}")
     # A kernel launched right after a new dataset version can start with an empty /kaggle/input, so wait.
     time.sleep(10)
     for _ in range(60):
@@ -237,7 +242,9 @@ def push_src(owner: str) -> None:
 
 def push_kernel(name: str) -> None:
     result = api().kernels_push(str(BUILD / "kernels" / kernel_slug(name)))
-    print("pushed:", getattr(result, "url", result), "error:", getattr(result, "error", None), flush=True)
+    print("pushed:", getattr(result, "url", result), flush=True)
+    if getattr(result, "error", None):
+        raise RuntimeError(f"push of {name} failed: {result.error}")
 
 
 def pull(owner: str, name: str) -> None:
@@ -262,7 +269,7 @@ def main() -> None:
     parser.add_argument("--owner", help="Kaggle username; default: the username of the credentials")
     args = parser.parse_args()
     owner = args.owner if args.owner else own_username()
-    smoke_arms = ["ouroboros_periln_2ep"]
+    smoke_arms = ["ouroboros_periln_x8"]
     if args.command == "build":
         build(owner, smoke_arms)
     elif args.command == "src":
@@ -282,6 +289,8 @@ def main() -> None:
             parser.error(f"unknown arms {unknown}")
         build(owner, args.names if len(args.names) > 0 else smoke_arms)
         push_kernel("smoke")
+    elif args.command in ("status", "logs") and len(args.names) != 1:
+        parser.error("give exactly one kernel slug")
     elif args.command == "status":
         print(api().kernels_status(f"{owner}/{args.names[0]}"))
     elif args.command == "logs":

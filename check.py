@@ -19,6 +19,7 @@ import sys
 import tempfile
 from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import torch
@@ -27,14 +28,22 @@ from torch import Tensor, nn
 from transformers.activations import NewGELUActivation
 from transformers.models.gpt_neo.modeling_gpt_neo import GPTNeoBlock, GPTNeoSelfAttention
 
-import attention_kernel
-import dca_kernel
-import loom_kernel
-import mamba_kernel
 import muon
-import ouroboros_kernel
 import push
 import train
+import triton_kernels.attention as attention_kernel
+from triton_kernels import (
+    dca as dca_kernel,
+)
+from triton_kernels import (
+    loom as loom_kernel,
+)
+from triton_kernels import (
+    mamba as mamba_kernel,
+)
+from triton_kernels import (
+    ouroboros as ouroboros_kernel,
+)
 
 Gradients = dict[str, Tensor]
 Projection = Callable[[str, Tensor, nn.Module], Tensor]
@@ -54,6 +63,10 @@ CAUSALITY_POSITIONS = (1, 15, 16, 64, 127)
 
 # The constants below repeat train.py on purpose, so that a changed train constant fails a check.
 GPT_NEO_LAYER_NORM_EPS = 1e-5  # GPTNeoConfig.layer_norm_epsilon
+INIT_STD = 0.02  # GPTNeoConfig.initializer_range
+GRT_GATE_BIAS, GRT_NOISE_STD = 4.0, 0.1  # arXiv:2608.15062, Sec. 4, and its official code
+HYPERLOOP_STREAMS, HYPERLOOP_GATE = 4, 0.01  # arXiv:2604.21254, Sec. 4; arXiv:2512.24880, Table 5
+PARCAE_INIT_DECAY = 0.2 ** 0.5  # github.com/sandyresearch/parcae, init.py
 # Parameters each loop method trains without weight decay, from its source.
 NO_DECAY = {
     "plain": set(),
@@ -96,7 +109,7 @@ LOOM_BIAS_LR = 2e-3
 HYPERNET_EMBEDDING_DIM = 4
 HYPERNET_RANK = 4
 HYPERNET_SCALING = 16.0 / 4  # alpha / r with the Ouroboros alpha
-# Mixture of hypernetworks (ouroboros_mixture_periln_eq): experts, and the experts each token uses.
+# Mixture of hypernetworks (ouroboros_mixture_periln_x8): experts, and the experts each token uses.
 MIXTURE_EXPERTS = 8
 MIXTURE_TOP_K = 2
 # Mamba-3 (arXiv:2603.15569) and its reference code, mamba_ssm 2.3.2 modules/mamba3.py; xIELU (arXiv:2411.13010).
@@ -106,10 +119,10 @@ XIELU_ALPHA_INIT, XIELU_BETA_N = 0.8, 0.5
 # Muon: the official code's defaults (github.com/KellerJordan/Muon, muon.py), no weight decay.
 MUON_LR, MUON_MOMENTUM, MUON_STEPS = 0.02, 0.95, 5
 MUON_COEFFICIENTS, MUON_NORM_EPS = (3.4445, -4.7750, 2.0315), 1e-7
-# LCP-32: research/blind_architecture/design.md; model.py there is the reference.
+# LCP-32: research/lcp32/design.md; model.py there is the reference.
 LCP_WIDTH, LCP_HEADS, LCP_MLP_HIDDEN, LCP_CANON_KERNEL, LCP_LOOPS = 32, 4, 80, 4, 4
 LCP_ROPE_BASE, LCP_LOGIT_CAP, LCP_NORM_EPS = 10000.0, 30.0, 1e-6
-LCP_REFERENCE = Path(__file__).parent / "research" / "blind_architecture" / "model.py"
+LCP_REFERENCE = Path(__file__).parent / "research" / "lcp32" / "model.py"
 
 
 def require(condition: bool, message: str) -> None:
@@ -124,6 +137,8 @@ def require_constants(arm: str, method: str, actual: tuple, expected: tuple) -> 
 
 def relative_error(actual: Tensor, expected: Tensor) -> float:
     actual, expected = actual.detach().double(), expected.detach().double()
+    # A NaN fails every comparison and max() skips it, so it must stop the check here.
+    require(bool(actual.isfinite().all()) and bool(expected.isfinite().all()), "a compared value is not finite")
     return float((actual - expected).norm() / expected.norm().clamp_min(1e-30))
 
 
@@ -780,8 +795,13 @@ def check_ouroboros_hypernet_init(arm: str, loop: nn.Module) -> None:
 
 
 def check_parcae_init(arm: str, loop: nn.Module) -> None:
-    """Pass: every singular value of C equals the official init's gain, INIT_STD * sqrt(width)."""
-    gain = train.INIT_STD * math.sqrt(train.HIDDEN_SIZE)
+    """Pass: every singular value of C equals the official init's gain INIT_STD * sqrt(width), B is I, A is 1 and every
+    channel keeps PARCAE_INIT_DECAY."""
+    keep = torch.exp(-F.softplus(loop.dt_bias.detach().double()) * torch.exp(loop.log_A.detach().double()))
+    require(bool((loop.log_A == 0).all()) and bool((loop.B == torch.eye(train.HIDDEN_SIZE)).all()),
+            f"{arm}: Parcae A or B not at their init")
+    require(bool(((keep - PARCAE_INIT_DECAY).abs() < 1e-6).all()), f"{arm}: Parcae keep factor {keep.tolist()}")
+    gain = INIT_STD * math.sqrt(train.HIDDEN_SIZE)
     singular = torch.linalg.svdvals(loop.C.detach().double())
     require(bool(((singular / gain - 1).abs() < 1e-5).all()),
             f"{arm}: Parcae C singular values {singular.min():.4f}-{singular.max():.4f}, expected all {gain:.4f}")
@@ -792,11 +812,50 @@ def check_reinject_init(arm: str, loop: nn.Module) -> None:
     require(abs(mix - 0.99) < 1e-3, f"{arm}: initial mixing weight {mix:.4f}, expected 0.99 (arXiv:2610.00673)")
 
 
-INIT_CHECKS = {"parcae": check_parcae_init, "ouroboros": check_ouroboros_init, "loom": check_loom_init,
-               "hypernet": check_hypernet_init, "reinject": check_reinject_init,
-               "ouroboros_hypernet": check_ouroboros_hypernet_init,
-               "ouroboros_mixture": check_ouroboros_mixture_init,
-               "ouroboros_mixture_dca": check_dca_init}
+def require_normal_init(arm: str, name: str, values: Tensor) -> None:
+    std = values.detach().double().std().item()
+    require(abs(std / INIT_STD - 1) < std_bound(values.numel()), f"{arm}: {name} std {std:.4f}, expected {INIT_STD}")
+
+
+def check_grt_init(arm: str, loop: nn.Module) -> None:
+    """Pass: projections N(0, INIT_STD), norm gains 1, gate bias GRT_GATE_BIAS and noise std GRT_NOISE_STD."""
+    for name in ("project", "gate_hidden", "gate_out"):
+        require_normal_init(arm, name, getattr(loop, name).weight)
+    gains = (loop.state_norm.weight, loop.input_norm.weight, loop.joint_norm.weight)
+    require(all(bool((gain == 1).all()) for gain in gains), f"{arm}: GRT norm gains not 1")
+    require(bool((loop.gate_out.bias == GRT_GATE_BIAS).all()), f"{arm}: GRT gate bias {loop.gate_out.bias.tolist()}")
+    require_constants(arm, "GRT", (train.GRT_NOISE_STD,), (GRT_NOISE_STD,))
+
+
+def check_hyperloop_init(arm: str, loop: nn.Module) -> None:
+    """Pass: weights and loop embedding N(0, INIT_STD), biases 0, gates HYPERLOOP_GATE, norm gains 1, n streams."""
+    require_normal_init(arm, "Hyperloop weight", loop.weight)
+    require_normal_init(arm, "Hyperloop loop embedding", loop.loop_embedding)
+    require(bool((loop.bias == 0).all()) and bool((loop.norm_weight == 1).all()), f"{arm}: Hyperloop bias or norm init")
+    require(bool((loop.gate == torch.tensor(HYPERLOOP_GATE)).all()) and loop.streams == HYPERLOOP_STREAMS,
+            f"{arm}: Hyperloop gate {loop.gate.flatten().tolist()[:3]}, {loop.streams} streams")
+
+
+def check_mesh_init(arm: str, loop: nn.Module) -> None:
+    """Pass: routers N(0, INIT_STD) with bias 0 over passes + 3 slots."""
+    require_normal_init(arm, "MeSH router weight", loop.router_weight)
+    require(bool((loop.router_bias == 0).all()) and loop.slots == loop.passes + 3, f"{arm}: MeSH bias or slots")
+
+
+def check_protocol() -> None:
+    """Pass: train.py has the training protocol of the reported runs."""
+    actual = (train.LR, train.WEIGHT_DECAY, train.WARMUP_STEPS, train.BATCH_SIZE, train.GRAD_CLIP_NORM, train.EPOCHS,
+              train.CONTEXT_LENGTH, train.HIDDEN_SIZE, train.NUM_HEADS, train.WINDOW_SIZE, train.INIT_STD)
+    expected = (1e-2, 0.01, 500, 640, 1.0, 3, 128, 16, 4, 16, INIT_STD)
+    require(actual == expected, f"protocol {actual}, expected {expected}")
+
+
+INIT_CHECKS = {
+    "parcae": check_parcae_init, "grt": check_grt_init, "hyperloop": check_hyperloop_init,
+    "ouroboros": check_ouroboros_init, "loom": check_loom_init, "hypernet": check_hypernet_init,
+    "reinject": check_reinject_init, "ouroboros_hypernet": check_ouroboros_hypernet_init,
+    "ouroboros_mixture": check_ouroboros_mixture_init, "ouroboros_mixture_dca": check_dca_init,
+}
 
 
 def check_structure(arm: str) -> None:
@@ -815,6 +874,8 @@ def check_structure(arm: str) -> None:
     require(no_decay == expected_no_decay(spec), f"{arm}: weight-decay exemptions {sorted(no_decay)}, expected "
             f"{sorted(expected_no_decay(spec))}")
     loop = model.transformer.h[1]
+    if spec.loop == "mesh":
+        check_mesh_init(arm, model.transformer.h[0])
     if spec.loop in INIT_CHECKS:
         INIT_CHECKS[spec.loop](arm, loop)
     check_branches(arm, blocks)
@@ -1808,6 +1869,31 @@ def check_mixture_router_kernel(device: torch.device, tokens: int = 200) -> None
         _, _, ties = check_router_kernel_at(draw(rows, train.HIDDEN_SIZE), MIXTURE_EXPERTS, MIXTURE_TOP_K, draw,
                                             device, label)
         print(f"{label}: outputs and gradients within 2x of torch fp32 vs fp64; {ties} tokens with a sub-ulp tie")
+    check_expert_router(draw, device)
+
+
+def check_expert_router(draw: Callable[..., Tensor], device: torch.device, tokens: int = 4096) -> None:
+    """Pass: ExpertRouter.forward picks and weights the experts as mixture_route_by_hand with a nonzero expert_bias,
+    and adds each expert's token count to expert_load in training mode only."""
+    router = train.ExpertRouter(train.HIDDEN_SIZE, MIXTURE_EXPERTS, MIXTURE_TOP_K).to(device)
+    with torch.no_grad():
+        router.weight.copy_(draw(MIXTURE_EXPERTS, train.HIDDEN_SIZE))
+        router.expert_bias.copy_(draw(MIXTURE_EXPERTS, scale=0.1))
+    inputs = draw(tokens, train.HIDDEN_SIZE)
+    chosen, picked = mixture_route_by_hand(SimpleNamespace(router=router), inputs)
+    unbiased = (inputs @ router.weight.T).topk(MIXTURE_TOP_K, dim=-1).indices.sort(-1).values
+    require(not torch.equal(chosen.sort(-1).values, unbiased), "expert router: the bias changes no choice")
+    selected, weights = router(inputs)
+    dense, expected = (weights.new_zeros(tokens, MIXTURE_EXPERTS).scatter(-1, index.long(), values)
+                       for index, values in ((selected, weights), (chosen, picked)))
+    error = relative_error(dense, expected)
+    require(error < RELATIVE_TOLERANCE, f"expert router: weights vs by hand rel err {error:.1e}")
+    counts = torch.bincount(chosen.flatten(), minlength=MIXTURE_EXPERTS).to(router.expert_load.dtype)
+    require(torch.equal(router.expert_load, counts), f"expert router: load {router.expert_load.tolist()}")
+    router.eval()
+    router(inputs)
+    require(torch.equal(router.expert_load, counts), "expert router: eval mode changes the load")
+    print(f"expert router: choice with bias, weights (rel err {error:.1e}) and load as by hand")
 
 
 def check_dca_kernels(device: torch.device) -> None:
@@ -2197,7 +2283,7 @@ def check_grt_noise(arm: str, batch: Tensor) -> None:
     with torch.no_grad():
         first, second = (model(input_ids=batch).logits for _ in range(2))
     require(not torch.equal(first, second), f"{arm}: two training-mode forwards are equal, so no GRT noise is drawn")
-    std = train.GRT_NOISE_STD
+    std = GRT_NOISE_STD
     torch._dynamo.reset()
     for name, draw in (("eager", loop.noise), ("compiled", torch.compile(loop.noise, fullgraph=True))):
         state_noise, gate_noise = draw(like)
@@ -2516,7 +2602,7 @@ def check_lcp_structure(arm: str) -> None:
 
 
 def lcp_reference(model: nn.Module, dtype: torch.dtype) -> nn.Module:
-    """The design author's own model.py (not train.py) with the weights of model, in dtype."""
+    """The design's reference model.py (not train.py) with the weights of model, in dtype."""
     spec = importlib.util.spec_from_file_location("lcp_reference", LCP_REFERENCE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -2535,7 +2621,7 @@ def lcp_reference_grads(reference: nn.Module, batch: Tensor) -> tuple[Tensor, Te
 
 
 def check_lcp_reference(arm: str, batches: list[Tensor]) -> None:
-    """Pass: at init and off init, train.py's LCP-32, eager and compiled, matches the author's model.py in logits and
+    """Pass: at init and off init, train.py's LCP-32, eager and compiled, matches the reference model.py in logits and
     loss; a gradient over tolerance passes if its distance from fp64 is at most 2x the reference fp32's, and the RMS
     gradient error over parameters meets the same bound."""
     batch = batches[0]
@@ -2560,7 +2646,7 @@ def check_lcp_reference(arm: str, batches: list[Tensor]) -> None:
                 logits_error = relative_error(output.logits, logits)
                 loss_errors = [abs(value.item() - loss.item()) / loss.item() for value in (output.loss, compiled_loss)]
                 require(logits_error < RELATIVE_TOLERANCE and max(loss_errors) < RELATIVE_TOLERANCE,
-                        f"{arm} ({state}): vs the author's model.py, logits rel err {logits_error:.1e}, loss eager / "
+                        f"{arm} ({state}): vs the reference model.py, logits rel err {logits_error:.1e}, loss eager / "
                         f"compiled {loss_errors[0]:.1e} / {loss_errors[1]:.1e}")
                 require(zero_gradient_names(ours) == set(), f"{arm} ({state}): zero gradients "
                         f"{sorted(zero_gradient_names(ours))}")
@@ -2574,14 +2660,14 @@ def check_lcp_reference(arm: str, batches: list[Tensor]) -> None:
             worst = max(distances, key=lambda name: distances[name] / max(reference_mean[name], RELATIVE_TOLERANCE))
             bound = 2 * max(reference_mean[worst], RELATIVE_TOLERANCE)
             require(distances[worst] <= bound, f"{arm} ({state}): {label} grad {worst} vs fp64 {distances[worst]:.1e}, "
-                    f"the author's fp32 model {reference_mean[worst]:.1e}")
+                    f"the reference's fp32 model {reference_mean[worst]:.1e}")
             rms = math.sqrt(sum(value ** 2 for value in distances.values()) / len(distances))
             reference_rms = math.sqrt(sum(value ** 2 for value in reference_mean.values()) / len(reference_mean))
             require(rms <= 2 * max(reference_rms, RELATIVE_TOLERANCE),
-                    f"{arm} ({state}): {label} RMS gradient error vs fp64 {rms:.1e}, the author's fp32 model "
+                    f"{arm} ({state}): {label} RMS gradient error vs fp64 {rms:.1e}, the reference's fp32 model "
                     f"{reference_rms:.1e}")
-            print(f"{arm} ({state}): {label} = the author's model.py, logits rel err {logits_error:.1e}; gradients "
-                  f"vs fp64 over {len(batches)} batches RMS {rms:.1e} (author's fp32 {reference_rms:.1e}), worst "
+            print(f"{arm} ({state}): {label} = the reference model.py, logits rel err {logits_error:.1e}; gradients "
+                  f"vs fp64 over {len(batches)} batches RMS {rms:.1e} (reference fp32 {reference_rms:.1e}), worst "
                   f"{worst} {distances[worst]:.1e} <= {bound:.1e}")
 
 
@@ -2598,6 +2684,7 @@ def main() -> None:
     unknown = [arm for arm in arms if arm not in train.ARMS]
     require(len(unknown) == 0, f"unknown arms {unknown}")
     check_push_arms()
+    check_protocol()
     loops = {train.ARMS[arm].loop for arm in arms}
     check_attention_kernel(DEVICE)
     eval_blocks = train.to_blocks(train.load_packed("validation")).to(DEVICE)

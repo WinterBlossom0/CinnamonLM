@@ -17,15 +17,27 @@ import torch
 import triton.testing
 
 import check
-import dca_kernel
-import grt_kernel
-import hyperloop_kernel
-import loom_kernel
-import mamba_kernel
-import mesh_kernel
-import ouroboros_kernel
 import train
-from attention_kernel import attention_backward, attention_forward
+import triton_kernels.dca as dca_kernel
+from triton_kernels import (
+    grt as grt_kernel,
+)
+from triton_kernels import (
+    hyperloop as hyperloop_kernel,
+)
+from triton_kernels import (
+    loom as loom_kernel,
+)
+from triton_kernels import (
+    mamba as mamba_kernel,
+)
+from triton_kernels import (
+    mesh as mesh_kernel,
+)
+from triton_kernels import (
+    ouroboros as ouroboros_kernel,
+)
+from triton_kernels.attention import attention_backward, attention_forward
 
 ROWS = train.BATCH_SIZE * train.CONTEXT_LENGTH
 # BLOCK_M is a tl.dot dimension in every kernel, so a power of 2 and at least 16.

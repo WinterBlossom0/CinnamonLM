@@ -7,7 +7,7 @@
 # Upload folders made by push.py build.
 /kaggle_build/
 
-# Kaggle kernel outputs that push.py pull and KAGGLE.md step 5 download.
+# Kaggle kernel outputs that push.py pull downloads.
 /kaggle_output/
 
 __pycache__/
@@ -20,6 +20,7 @@ __pycache__/
 
 # Downloaded papers and working notes.
 /research/sources/
-/research/blind_architecture/*
-!/research/blind_architecture/design.md
-!/research/blind_architecture/model.py
+/research/literature.md
+/research/lcp32/*
+!/research/lcp32/design.md
+!/research/lcp32/model.py

@@ -2,7 +2,7 @@
 all unique at the same effective depth. Each run writes results/<arm>/seed_<seed>/metrics.json and model.pt; a smoke
 run (--max-steps-per-epoch) writes to results_smoke/ instead.
 
-Why each loop method follows its paper: research/recursion_methods.md, section "Implementation notes"."""
+How each method follows its paper: research/recursion_methods.md."""
 from __future__ import annotations
 
 import argparse
@@ -27,18 +27,25 @@ from transformers.activations import NewGELUActivation
 from transformers.modeling_outputs import CausalLMOutput
 from transformers.models.gpt_neo.modeling_gpt_neo import GPTNeoBlock, GPTNeoSelfAttention
 
-from attention_kernel import gpt_neo_attention
-from dca_kernel import grn_read
-from grt_kernel import grt_update
-from hyperloop_kernel import hyperloop_read
-from loom_kernel import loom_experts, loom_route
-from mamba_kernel import STATE, mamba_scan
-from mesh_kernel import mesh_step
 from muon import Muon, mark_maps
-from ouroboros_kernel import (Grouping, group_tokens, ouroboros_gate, ouroboros_mlp, ouroboros_out, ouroboros_qkv_extra,
-                              ouroboros_style)
 from prepare_data import DATA_SHA256, token_sha256
 from provenance import code_sha256
+from triton_kernels.attention import gpt_neo_attention
+from triton_kernels.dca import grn_read
+from triton_kernels.grt import grt_update
+from triton_kernels.hyperloop import hyperloop_read
+from triton_kernels.loom import loom_experts, loom_route
+from triton_kernels.mamba import STATE, mamba_scan
+from triton_kernels.mesh import mesh_step
+from triton_kernels.ouroboros import (
+    Grouping,
+    group_tokens,
+    ouroboros_gate,
+    ouroboros_mlp,
+    ouroboros_out,
+    ouroboros_qkv_extra,
+    ouroboros_style,
+)
 
 ROOT = Path(__file__).parent
 TOKENIZER_DIR = ROOT / "tokenizer"
@@ -95,22 +102,22 @@ ARMS = {
     "loom_periln_x8": Arm(4, 8, "loom", peri_ln=True),
     "hypernet_periln_x8": Arm(4, 8, "hypernet", peri_ln=True),
     # Equal training compute: 1.52x real_18's FLOPs per token, so 2 epochs give 1.015x real_18's 3 epochs.
-    "ouroboros_periln_2ep": Arm(4, 8, "ouroboros", peri_ln=True, epochs=2),
-    "ouroboros_hypernet_periln_2ep": Arm(4, 8, "ouroboros_hypernet", peri_ln=True, epochs=2),
+    "ouroboros_periln_x8": Arm(4, 8, "ouroboros", peri_ln=True, epochs=2),
+    "ouroboros_hypernet_periln_x8": Arm(4, 8, "ouroboros_hypernet", peri_ln=True, epochs=2),
     # 1.736x real_18's training FLOPs per token (0.900 M vs 0.518 M, causal attention counted), so 30,114 / 1.736 steps.
-    "ouroboros_mixture_periln_eq": Arm(4, 8, "ouroboros_mixture", peri_ln=True, epochs=2, steps=17_344),
+    "ouroboros_mixture_periln_x8": Arm(4, 8, "ouroboros_mixture", peri_ln=True, epochs=2, steps=17_344),
     # 1.8285x real_18's training FLOPs per token (0.948 M: the mixture, and w . LN(G) and the weighting per entry read).
-    "mixture_dca_periln_eq": Arm(4, 8, "ouroboros_mixture_dca", peri_ln=True, epochs=2, steps=16_469),
+    "mixture_dca_periln_x8": Arm(4, 8, "ouroboros_mixture_dca", peri_ln=True, epochs=2, steps=16_469),
     # 1.9500x real_18's training FLOPs per token (1.011 M): the DCA mixture with Mamba-3's projections and scan (1,280
     # MACs per token and layer: state turn, two rank-1 updates, readout) in place of the attention.
-    "mamba3_xielu_dca_eq": Arm(4, 8, "ouroboros_mixture_dca", peri_ln=True, mamba3=True, xielu=True, epochs=2,
-                               steps=15_443),
+    "mamba3_xielu_periln_x8": Arm(4, 8, "ouroboros_mixture_dca", peri_ln=True, mamba3=True, xielu=True, epochs=2,
+                                  steps=15_443),
     # The same model and steps: the project's compute excludes the optimizer (Muon: 0.05% of a step's MACs).
-    "mamba3_xielu_dca_muon_eq": Arm(4, 8, "ouroboros_mixture_dca", peri_ln=True, mamba3=True, xielu=True, muon=True,
-                                    epochs=2, steps=15_443),
+    "mamba3_xielu_muon_periln_x8": Arm(4, 8, "ouroboros_mixture_dca", peri_ln=True, mamba3=True, xielu=True, muon=True,
+                                       epochs=2, steps=15_443),
     # Not GPT-Neo: LCPModel, 4 unique blocks, LCP_LOOPS passes of the middle 2.
     # 2.119x real_18's training FLOPs per token (1.099 M: matmuls, causal attention and the Canon convolutions).
-    "blind_lcp32_eq": Arm(4, 4, "lcp", epochs=2, steps=14_210),
+    "lcp32_x4": Arm(4, 4, "lcp", epochs=2, steps=14_210),
 }
 LAYER_NORM_EPS = 1e-5  # GPTNeoConfig's layer_norm_epsilon, for the norms these methods add
 INIT_STD = 0.02  # GPTNeoConfig's default initializer_range
@@ -144,7 +151,7 @@ HYPERNET_RANK = 4
 MIXTURE_EXPERTS = 8
 MIXTURE_TOP_K = 2  # the hypernetworks each token uses, chosen once for all passes
 HYPERNET_SCALING = OUROBOROS_ALPHA / HYPERNET_RANK  # LoRA's alpha / r (arXiv:2106.09685, Sec. 4.1)
-# LCP-32: research/blind_architecture/design.md.
+# LCP-32: research/lcp32/design.md.
 LCP_WIDTH = 32
 LCP_HEADS = 4
 LCP_MLP_HIDDEN = 80
@@ -790,7 +797,7 @@ class OuroborosLoop(nn.Module):
 
 
 class FusedOuroborosLoop(OuroborosLoop):
-    """OuroborosLoop, the same math and parameters, with the Triton kernels of ouroboros_kernel.py."""
+    """OuroborosLoop, the same math and parameters, with the Triton kernels of triton_kernels/ouroboros.py."""
 
     def __init__(self, blocks: list[nn.Module], passes: int, width: int):
         super().__init__(blocks, passes, width)
@@ -1462,6 +1469,37 @@ def make_optimizers(model: nn.Module, arm: Arm) -> list[torch.optim.Optimizer]:
     return optimizers
 
 
+def evaluate(model: nn.Module, compiled: nn.Module, eval_blocks: torch.Tensor, rank: int, world_size: int) -> float:
+    """The mean next-token loss over eval_blocks, shared over the processes."""
+    # Token-weighted: the last eval batch is ragged, so a mean of batch means would count its tokens about twice.
+    model.eval()
+    sums = torch.zeros(2, dtype=torch.float64, device=eval_blocks.device)
+    with torch.no_grad():
+        for index, start in enumerate(range(0, eval_blocks.shape[0], BATCH_SIZE)):
+            if index % world_size != rank:
+                continue
+            batch = eval_blocks[start:start + BATCH_SIZE].long()
+            token_count = batch.shape[0] * (batch.shape[1] - 1)  # shifted labels
+            sums[0] += compiled(input_ids=batch, labels=batch).loss.double() * token_count
+            sums[1] += token_count
+    if world_size > 1:
+        dist.all_reduce(sums)
+    model.train()
+    return (sums[0] / sums[1]).item()
+
+
+def provenance_record() -> dict:
+    return {"code_sha256": CODE_SHA256, "data_sha256": DATA_SHA256,
+            "versions": {"torch": torch.__version__, "triton": triton.__version__,
+                         "transformers": transformers.__version__}}
+
+
+def save_run(out_dir: Path, result: dict, model: nn.Module) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "metrics.json").write_text(json.dumps(result, indent=2))
+    torch.save(model.state_dict(), out_dir / "model.pt")
+
+
 def run_seed(arm: str, seed: int, epochs: int, device: torch.device, vocab_size: int, eos_token_id: int,
              train_blocks: torch.Tensor, eval_blocks: torch.Tensor, out_dir: Path, rank: int = 0,
              world_size: int = 1, max_steps_per_epoch: int | None = None) -> tuple[dict, nn.Module]:
@@ -1493,23 +1531,6 @@ def run_seed(arm: str, seed: int, epochs: int, device: torch.device, vocab_size:
     optimizers = make_optimizers(model, ARMS[arm])
     schedulers = [get_cosine_schedule_with_warmup(optimizer, WARMUP_STEPS, total_steps) for optimizer in optimizers]
 
-    def run_eval() -> float:
-        # Token-weighted: the last eval batch is ragged, so a mean of batch means would count its tokens about twice.
-        model.eval()
-        sums = torch.zeros(2, dtype=torch.float64, device=device)
-        with torch.no_grad():
-            for index, start in enumerate(range(0, eval_blocks.shape[0], BATCH_SIZE)):
-                if index % world_size != rank:
-                    continue
-                batch = eval_blocks[start:start + BATCH_SIZE].long()
-                token_count = batch.shape[0] * (batch.shape[1] - 1)  # shifted labels
-                sums[0] += compiled(input_ids=batch, labels=batch).loss.double() * token_count
-                sums[1] += token_count
-        if world_size > 1:
-            dist.all_reduce(sums)
-        model.train()
-        return (sums[0] / sums[1]).item()
-
     history = []
     step = 0
     start_time = time.time()
@@ -1536,7 +1557,7 @@ def run_seed(arm: str, seed: int, epochs: int, device: torch.device, vocab_size:
                       f"({time.time() - start_time:.0f}s)", flush=True)
             if step == total_steps:
                 break
-        eval_loss = run_eval()
+        eval_loss = evaluate(model, compiled, eval_blocks, rank, world_size)
         history.append({"epoch": epoch + 1, "eval_loss": eval_loss})
         if rank == 0:
             print(f"  {arm} seed {seed} epoch {epoch + 1}/{epochs} eval_loss {eval_loss:.4f}", flush=True)
@@ -1549,15 +1570,10 @@ def run_seed(arm: str, seed: int, epochs: int, device: torch.device, vocab_size:
         "history": history, "final_eval_loss": history[-1]["eval_loss"],
         "wall_time_s": time.time() - start_time,
         "steps": total_steps, "processes": world_size,
-        "gpus": [torch.cuda.get_device_name(device)] * world_size,
-        "code_sha256": CODE_SHA256, "data_sha256": DATA_SHA256,
-        "versions": {"torch": torch.__version__, "triton": triton.__version__,
-                     "transformers": transformers.__version__},
+        "gpus": [torch.cuda.get_device_name(device)] * world_size, **provenance_record(),
     }
     if rank == 0:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "metrics.json").write_text(json.dumps(result, indent=2))
-        torch.save(model.state_dict(), out_dir / "model.pt")
+        save_run(out_dir, result, model)
     return result, model
 
 
@@ -1602,6 +1618,12 @@ def main() -> None:
     if len(jobs) == 0:
         parser.error("give --arm or --jobs")
 
+    results_dir = RESULTS_DIR if args.max_steps_per_epoch is None else SMOKE_RESULTS_DIR
+    finished = [f"{arm}:{seed}" for arm, seed in jobs
+                if results_dir == RESULTS_DIR and (RESULTS_DIR / arm / f"seed_{seed}" / "metrics.json").exists()]
+    if len(finished) > 0:
+        parser.error(f"results exist for {finished}; move them first")
+
     gpus = torch.cuda.device_count() if args.device == "cuda" else 1
     if gpus > 1 and args.world_size == 1 and len(args.jobs) == 0:
         # Whole runs go to the GPUs in rounds; one leftover run (3 seeds on Kaggle's 2x T4) is split over all GPUs.
@@ -1609,9 +1631,9 @@ def main() -> None:
         if round_jobs > 0:
             _launch([group for group in assign_jobs(jobs[:round_jobs], gpus) if len(group) > 0], args)
         leftover = jobs[round_jobs:]
-        if len(leftover) == 1:
+        if len(leftover) == 1 and BATCH_SIZE % gpus == 0:
             _launch([leftover] * gpus, args, world_size=gpus)
-        elif len(leftover) > 1:
+        elif len(leftover) > 0:
             _launch([[job] for job in leftover], args)
         return
 
@@ -1628,7 +1650,6 @@ def main() -> None:
     # On the GPU (3.3 GB at int32), a batch is one gather instead of 640 host-side reads.
     train_blocks = to_blocks(load_packed("train")).to(device)
     eval_blocks = to_blocks(load_packed("validation")).to(device)
-    results_dir = RESULTS_DIR if args.max_steps_per_epoch is None else SMOKE_RESULTS_DIR
     for arm, seed in jobs:
         if args.rank == 0:
             print(f"=== arm={arm} seed={seed} processes={args.world_size} ===", flush=True)
