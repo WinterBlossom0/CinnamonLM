@@ -289,7 +289,7 @@ How each arm of train.py follows its paper and official code, and what it change
   keeps 15,443 steps.
 
 ### LCPModel (lcp32_x4)
-- Source: research/lcp32/design.md, a design made without access to this project's methods and results.
+- Source: research/lcp32/design.md, a blind design by an AI agent, made without access to this project's methods and results.
   Not a GPT-Neo model: width 32, 4 heads of 8, prelude block,
   2 shared blocks looped 4 times, coda block (10 applications); Canon-A/B/C, per-head QK RMSNorm and RoPE, head-wise
   sigmoid attention gate, SwiGLU 80, Peri-LN RMSNorm with gains per application, tied embeddings with an embedding

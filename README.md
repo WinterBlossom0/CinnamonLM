@@ -12,7 +12,7 @@ Interactive page: [results_chart.html](results_chart.html).
 | | |
 |---|---|
 | data | TinyStories (pinned revision), 512-token BPE tokenizer, context 128 |
-| model | GPT-Neo, width 16, 4 heads, alternating global and local attention (window 16), tied embeddings; LCP-32 is a separate design (`research/lcp32/design.md`) |
+| model | GPT-Neo, width 16, 4 heads, alternating global and local attention (window 16), tied embeddings; LCP-32 is a blind design by an AI agent (`research/lcp32/design.md`) |
 | looped models | 4 unique layers, the middle pair run N times: effective depth 2 + 2N |
 | training | AdamW lr 1e-2, weight decay 0.01, batch 640, cosine schedule with 500 warmup steps, grad clip 1.0, fp32, seeds 0-2 |
 | compute | 3 epochs (30,114 steps); the Ouroboros arms, the arms stacked on them and LCP-32 train fewer steps, so that their training compute equals that of `real_18` (within 2%) |
@@ -26,7 +26,7 @@ Eval loss (nats) on the full validation split, mean ± sample std of 3 seeds. Δ
 | arm | method | params | depth | steps | mean ± std | Δ |
 |---|---|---|---|---|---|---|
 | `mamba3_xielu_muon_periln_x8` | Ouroboros mixture + DCA + Mamba-3, xIELU + Muon | 127,176 | 18 | 15,443 | 1.9928 ± 0.0145 | −0.3274 |
-| `lcp32_x4` | LCP-32 | 67,968 | 10 | 14,210 | 2.0008 ± 0.0067 | −0.3194 |
+| `lcp32_x4` | LCP-32, blind design by an AI agent | 67,968 | 10 | 14,210 | 2.0008 ± 0.0067 | −0.3194 |
 | `mamba3_xielu_periln_x8` | Ouroboros mixture + DCA + Mamba-3, xIELU | 127,176 | 18 | 15,443 | 2.0034 ± 0.0129 | −0.3168 |
 | `mixture_dca_periln_x8` | Ouroboros mixture + DCA | 126,304 | 18 | 16,469 | 2.0043 ± 0.0139 | −0.3160 |
 | `ouroboros_mixture_periln_x8` | Ouroboros + mixture of hypernetworks | 119,840 | 18 | 17,344 | 2.0388 ± 0.0218 | −0.2814 |
