@@ -1,0 +1,57 @@
+{
+ "python": "3.14.7",
+ "pyarrow": "25.0.0",
+ "removed": 5507,
+ "reasons": {
+  "anneal/finemath-4plus/ftfy_about_encoding": 14,
+  "anneal/finemath-4plus/overlap_exact_index": 1,
+  "anneal/finemath-4plus/phone_ambiguous": 92,
+  "anneal/fineweb-edu/ftfy_about_encoding": 1,
+  "anneal/fineweb-edu/phone_ambiguous": 136,
+  "anneal/stack-edu/ftfy_about_encoding": 2,
+  "anneal/stack-edu/phone_ambiguous": 39,
+  "anneal/wikipedia-en/phone_ambiguous": 18,
+  "train/cosmopedia-v2/phone_ambiguous": 9,
+  "train/dclm-baseline/ftfy_about_encoding": 31,
+  "train/dclm-baseline/phone_ambiguous": 2442,
+  "train/finemath-4plus/ftfy_about_encoding": 13,
+  "train/finemath-4plus/overlap_exact_index": 3,
+  "train/finemath-4plus/phone_ambiguous": 233,
+  "train/fineweb-edu/ftfy_about_encoding": 34,
+  "train/fineweb-edu/phone_ambiguous": 2303,
+  "train/pes2o-v2/ftfy_about_encoding": 15,
+  "train/pes2o-v2/phone_ambiguous": 27,
+  "train/project-gutenberg/phone_ambiguous": 2,
+  "train/stack-edu/ftfy_about_encoding": 7,
+  "train/stack-edu/phone_ambiguous": 56,
+  "train/stackexchange/ftfy_about_encoding": 17,
+  "train/stackexchange/phone_ambiguous": 10,
+  "train/wikipedia-en/phone_ambiguous": 2
+ },
+ "shards": [
+  {
+   "shard": "train/shard-00000.parquet",
+   "documents_before": 510925,
+   "documents_after": 508989,
+   "sha256": "8adcdce10900d8b67ffe7940fd1294b99540ac75155ed88bb6f58f97ed411bb5"
+  },
+  {
+   "shard": "train/shard-00001.parquet",
+   "documents_before": 510954,
+   "documents_after": 508994,
+   "sha256": "383fdf3c621aa142ca8863c0b6cbc318f8f03b63882e4eaeddca3aa4c8a0e805"
+  },
+  {
+   "shard": "train/shard-00002.parquet",
+   "documents_before": 336480,
+   "documents_after": 335172,
+   "sha256": "21876269c332cd3628b9c406238c0f5fe63e9a91961647bd3f2163765a219710"
+  },
+  {
+   "shard": "anneal/shard-00000.parquet",
+   "documents_before": 159765,
+   "documents_after": 159462,
+   "sha256": "4976c6fb23da447f797e9205cb07403f9e2492f6c622c50d47a76ea9d3e685fe"
+  }
+ ]
+}
