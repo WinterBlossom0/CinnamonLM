@@ -1,0 +1,9 @@
+Mixed upstream licenses
+
+This repository does not apply a new unified license to the underlying corpus documents.
+
+The dataset aggregates material from multiple upstream datasets. Each document remains subject to the license, terms of use, attribution requirements, and other restrictions of its original source. The `source_id` column identifies the upstream source family.
+
+Before using, redistributing, or training models on this corpus—especially for commercial use or public release—review the dataset card and the licensing and usage terms of every upstream dataset listed there.
+
+The tokenizer files, release scripts, and original packaging metadata authored for this repository may be used under the MIT License, but this permission does not extend to the underlying corpus documents.

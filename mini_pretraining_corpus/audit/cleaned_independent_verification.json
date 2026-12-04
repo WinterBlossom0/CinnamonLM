@@ -1,0 +1,52 @@
+{
+  "verified": {
+    "validation": {
+      "words_before": 3180775,
+      "documents_before": 3894,
+      "documents_after": 3893,
+      "words_after": 3180413,
+      "changed": 13,
+      "removed": 1
+    },
+    "train": {
+      "words_before": 1138197546,
+      "documents_before": 1361154,
+      "documents_after": 1358359,
+      "words_after": 1128256464,
+      "changed": 6799,
+      "removed": 2795
+    },
+    "anneal": {
+      "words_before": 107643125,
+      "documents_before": 160165,
+      "documents_after": 159765,
+      "words_after": 106801465,
+      "changed": 909,
+      "removed": 400
+    }
+  },
+  "ledger_rows": 10917,
+  "protected_code_ids_with_original_text": [
+    "stack-edu-c:24d156cdb657b03240abc29a6491853e7054391c501f8b6339c8d29b7ab61b76",
+    "stack-edu-c:9937b8810494441ec3ebdad475139c49933483be77a4de7015339bcd9d7268ba",
+    "stack-edu-cpp:211133f3554bf1be5a8d1bb7db92833b7c0cd204f50be4398baf917dd4e06417",
+    "stack-edu-cpp:26332157f56532bb8c7a0c0e99ad68b085741ba0c1ac3e3e2bb3edc0d79908ab",
+    "stack-edu-cpp:27e0f5400564a0c98df75476a0cae3af97368de233accd5cfe55801f17295df0",
+    "stack-edu-cpp:47d4e338d848e5f23662086742eab2dcf409a4eaad462e0a60a58b06ee69e3bb",
+    "stack-edu-cpp:6c384ed50d2ccf0f1614f58542b00b55610b0f1131cbb7dbe7ba38968d949f4d",
+    "stack-edu-cpp:b83301e04a0810d32a9421f57bfcdf9faaf58cf76da31ba7d3363b99275b3ef1",
+    "stack-edu-cpp:d30a7a23b94e0c6621ce1fe7ac7fbaa8622b97537500d4865975f45dc6d7998b",
+    "stack-edu-java:089a258ea92f1a073c625632e9c92c33f106af5a97ede63eb25823c8d286af2c",
+    "stack-edu-java:3e0178f8732bd707cd7e16574c07df6563a822918c0999ec2a1e5d89817786cc",
+    "stack-edu-java:63b20c980facff29e739130bc8c841a0eaacd2a9b55b219d46700190e47a1a08",
+    "stack-edu-java:74cb99169c37b37cdd40a7c54e1842a3da77d0f01d28948276819f593ba007c3",
+    "stack-edu-java:8a64662d9a1d03549eff277ef0ffbc743ed5d26da4237df321c1f662f028dfd4",
+    "stack-edu-java:c1003fcd42fe75d2bab307169c510824b3199d3d96a5ea4c7bca51f19c438efa",
+    "stack-edu-php:c9492686eb260e7264256d6199abff38e5ec3900753ef963b07b267248e4185b",
+    "stack-edu-python:224638207ee8f85c869c8579a636c3ba00183c172a677f855846b5bbc845c59b",
+    "stack-edu-ruby:e8151a018001a80a69d5c2befa1d37dabaa369d0cc441326c945722bbcc20426"
+  ],
+  "protected_code_removed_for_other_reasons": [],
+  "training_validation_pairs_final": 0,
+  "peak_rss_mib": 1455.6328125
+}

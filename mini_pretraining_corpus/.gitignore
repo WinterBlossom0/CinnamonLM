@@ -1,0 +1,9 @@
+train/
+anneal/
+validation/
+research/
+hf_card/
+cleaning/work/
+*.sqlite
+*.so
+__pycache__/

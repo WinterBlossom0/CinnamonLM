@@ -1,0 +1,283 @@
+{
+  "alternatives": [
+    {
+      "adapter_kind": "custom_bpe",
+      "artifact": {
+        "bytes": 1937,
+        "path": "tokenizer/alternatives/custom-bpe-32000/artifact.json",
+        "sha256": "ac6addb3332b3b17ea1699b3715dcbee8f3c8ba3ee35b5fa730de896455dc0c9"
+      },
+      "binary_compatible": false,
+      "candidate": "custom-bpe",
+      "directory": "tokenizer/alternatives/custom-bpe-32000",
+      "hf_conversion": "exact CustomBPE merge-table conversion",
+      "hf_tokenizer": {
+        "bytes": 2239305,
+        "path": "tokenizer/alternatives/custom-bpe-32000/tokenizer.json",
+        "sha256": "9ab3513f1d0be47da02109fa37b0624eda07984dbdb8c9ec58b3acfe5d0f64ac"
+      },
+      "id": "custom-bpe-32000",
+      "implementation": {
+        "algorithm": "byte BPE",
+        "byte_fallback": true,
+        "checkpoint_every_merges": 250,
+        "pretokenizer": "GPT-2 regex",
+        "resumable": true,
+        "training_backend": "incremental exact pair statistics"
+      },
+      "roundtrip_probes": 6,
+      "source_model_files": [
+        {
+          "bytes": 1187143,
+          "path": "tokenizer/alternatives/custom-bpe-32000/merges.json",
+          "sha256": "2b238b33790416a2afe3a688d74641aca89a86e4e35a79c0a0709ee21eb4f26b"
+        }
+      ],
+      "source_revision": "eabd6187faf5998b9b3bf6600684e04f96295e45+streaming-incremental-adapter",
+      "special_tokens": {
+        "<|endoftext|>": 31997,
+        "<|im_end|>": 31999,
+        "<|im_start|>": 31998
+      },
+      "training_input": {
+        "dataset": "SlayerLab/minimal-en-corpus-5b",
+        "document_order": "manifest shard order, then Parquet row order",
+        "documents": 275265,
+        "manifest_sha256": "315152f9ae75541459f1dc568250b082944ee086747f8e3814d3c566779e9a71",
+        "max_documents": null,
+        "normalization": "identity",
+        "revision": "870948fee236859fd9f72f7057f39252dceb697f",
+        "split": "train",
+        "text_field": "text",
+        "training_segmentation": {
+          "boundary_preference": [
+            "newline",
+            "ASCII space",
+            "UTF-8 code point"
+          ],
+          "lossless_within_document": true,
+          "max_observed_utf8_bytes": 4096,
+          "max_utf8_bytes": 4096,
+          "segments": 500377,
+          "sha256": "00af3de0ef9b72a2f82949d10321eaa1a80f49b19303419857f78a51ad5aa50d"
+        },
+        "utf8_bytes": 1355918775
+      },
+      "vocab_size": 32000
+    },
+    {
+      "adapter_kind": "custom_bpe",
+      "artifact": {
+        "bytes": 1939,
+        "path": "tokenizer/alternatives/custom-bpe-49152/artifact.json",
+        "sha256": "0c966fc9c221376e43dc809e4fc261b5192fd1431063682a577e2d6e5eb98c26"
+      },
+      "binary_compatible": false,
+      "candidate": "custom-bpe",
+      "directory": "tokenizer/alternatives/custom-bpe-49152",
+      "hf_conversion": "exact CustomBPE merge-table conversion",
+      "hf_tokenizer": {
+        "bytes": 3474519,
+        "path": "tokenizer/alternatives/custom-bpe-49152/tokenizer.json",
+        "sha256": "4e4afa0f56a8d29252c24696cfa850b088049f3e5b432897348dcf7bc951b2de"
+      },
+      "id": "custom-bpe-49152",
+      "implementation": {
+        "algorithm": "byte BPE",
+        "byte_fallback": true,
+        "checkpoint_every_merges": 250,
+        "pretokenizer": "GPT-2 regex",
+        "resumable": true,
+        "training_backend": "incremental exact pair statistics"
+      },
+      "roundtrip_probes": 6,
+      "source_model_files": [
+        {
+          "bytes": 1844505,
+          "path": "tokenizer/alternatives/custom-bpe-49152/merges.json",
+          "sha256": "10a6e38cdb3315ae6f686c26e61ade6bd851a4ce9b1cbc91d7dc2559868b7f8e"
+        }
+      ],
+      "source_revision": "eabd6187faf5998b9b3bf6600684e04f96295e45+streaming-incremental-adapter",
+      "special_tokens": {
+        "<|endoftext|>": 49149,
+        "<|im_end|>": 49151,
+        "<|im_start|>": 49150
+      },
+      "training_input": {
+        "dataset": "SlayerLab/minimal-en-corpus-5b",
+        "document_order": "manifest shard order, then Parquet row order",
+        "documents": 275265,
+        "manifest_sha256": "315152f9ae75541459f1dc568250b082944ee086747f8e3814d3c566779e9a71",
+        "max_documents": null,
+        "normalization": "identity",
+        "revision": "870948fee236859fd9f72f7057f39252dceb697f",
+        "split": "train",
+        "text_field": "text",
+        "training_segmentation": {
+          "boundary_preference": [
+            "newline",
+            "ASCII space",
+            "UTF-8 code point"
+          ],
+          "lossless_within_document": true,
+          "max_observed_utf8_bytes": 4096,
+          "max_utf8_bytes": 4096,
+          "segments": 500377,
+          "sha256": "00af3de0ef9b72a2f82949d10321eaa1a80f49b19303419857f78a51ad5aa50d"
+        },
+        "utf8_bytes": 1355918775
+      },
+      "vocab_size": 49152
+    },
+    {
+      "adapter_kind": "hf_json",
+      "artifact": {
+        "bytes": 1837,
+        "path": "tokenizer/alternatives/superbpe-32000/artifact.json",
+        "sha256": "a8aa58bcaff4800c80468b6977dd9e2557177ef1fcde7f09fe33b8c313555e8a"
+      },
+      "binary_compatible": false,
+      "candidate": "superbpe",
+      "directory": "tokenizer/alternatives/superbpe-32000",
+      "hf_conversion": "source artifact",
+      "hf_tokenizer": {
+        "bytes": 2268767,
+        "path": "tokenizer/alternatives/superbpe-32000/tokenizer.json",
+        "sha256": "5a5ea624f54c0080703ab932e172fc396e826fae7cc23ece7153602908863f04"
+      },
+      "id": "superbpe-32000",
+      "implementation": {
+        "algorithm": "SuperBPE two-stage byte BPE",
+        "byte_fallback": true,
+        "stage1_fraction": 0.78125,
+        "stage2_cross_whitespace": true
+      },
+      "roundtrip_probes": 6,
+      "source_model_files": [
+        {
+          "bytes": 2268767,
+          "path": "tokenizer/alternatives/superbpe-32000/tokenizer.json",
+          "sha256": "5a5ea624f54c0080703ab932e172fc396e826fae7cc23ece7153602908863f04"
+        }
+      ],
+      "source_revision": "bbd09768fc28a875cef48e6bdd66e3a17454628e",
+      "special_tokens": {
+        "<|endoftext|>": 0,
+        "<|im_end|>": 2,
+        "<|im_start|>": 1
+      },
+      "training_input": {
+        "dataset": "SlayerLab/minimal-en-corpus-5b",
+        "document_order": "manifest shard order, then Parquet row order",
+        "documents": 275265,
+        "manifest_sha256": "315152f9ae75541459f1dc568250b082944ee086747f8e3814d3c566779e9a71",
+        "max_documents": null,
+        "normalization": "identity",
+        "revision": "870948fee236859fd9f72f7057f39252dceb697f",
+        "split": "train",
+        "text_field": "text",
+        "training_segmentation": {
+          "boundary_preference": [
+            "newline",
+            "ASCII space",
+            "UTF-8 code point"
+          ],
+          "lossless_within_document": true,
+          "max_observed_utf8_bytes": 4096,
+          "max_utf8_bytes": 4096,
+          "segments": 500377,
+          "sha256": "00af3de0ef9b72a2f82949d10321eaa1a80f49b19303419857f78a51ad5aa50d"
+        },
+        "utf8_bytes": 1355918775
+      },
+      "vocab_size": 32000
+    },
+    {
+      "adapter_kind": "hf_json",
+      "artifact": {
+        "bytes": 1843,
+        "path": "tokenizer/alternatives/superbpe-49152/artifact.json",
+        "sha256": "d26455c05167a3b92d196c4ccd22fafd56c4e1f1023509e4a04f8a19286d18f6"
+      },
+      "binary_compatible": false,
+      "candidate": "superbpe",
+      "directory": "tokenizer/alternatives/superbpe-49152",
+      "hf_conversion": "source artifact",
+      "hf_tokenizer": {
+        "bytes": 3528031,
+        "path": "tokenizer/alternatives/superbpe-49152/tokenizer.json",
+        "sha256": "283f5ef33a01e8dfdb9b2eae1e30a84fd40fdb099fcf5ca14f2a7492f8865cd2"
+      },
+      "id": "superbpe-49152",
+      "implementation": {
+        "algorithm": "SuperBPE two-stage byte BPE",
+        "byte_fallback": true,
+        "stage1_fraction": 0.78125,
+        "stage2_cross_whitespace": true
+      },
+      "roundtrip_probes": 6,
+      "source_model_files": [
+        {
+          "bytes": 3528031,
+          "path": "tokenizer/alternatives/superbpe-49152/tokenizer.json",
+          "sha256": "283f5ef33a01e8dfdb9b2eae1e30a84fd40fdb099fcf5ca14f2a7492f8865cd2"
+        }
+      ],
+      "source_revision": "bbd09768fc28a875cef48e6bdd66e3a17454628e",
+      "special_tokens": {
+        "<|endoftext|>": 0,
+        "<|im_end|>": 2,
+        "<|im_start|>": 1
+      },
+      "training_input": {
+        "dataset": "SlayerLab/minimal-en-corpus-5b",
+        "document_order": "manifest shard order, then Parquet row order",
+        "documents": 275265,
+        "manifest_sha256": "315152f9ae75541459f1dc568250b082944ee086747f8e3814d3c566779e9a71",
+        "max_documents": null,
+        "normalization": "identity",
+        "revision": "870948fee236859fd9f72f7057f39252dceb697f",
+        "split": "train",
+        "text_field": "text",
+        "training_segmentation": {
+          "boundary_preference": [
+            "newline",
+            "ASCII space",
+            "UTF-8 code point"
+          ],
+          "lossless_within_document": true,
+          "max_observed_utf8_bytes": 4096,
+          "max_utf8_bytes": 4096,
+          "segments": 500377,
+          "sha256": "00af3de0ef9b72a2f82949d10321eaa1a80f49b19303419857f78a51ad5aa50d"
+        },
+        "utf8_bytes": 1355918775
+      },
+      "vocab_size": 49152
+    }
+  ],
+  "binary_compatibility": "data/train.bin, data/val.bin, and data/anneal.bin are encoded only with minimal-en-12288; alternative tokenizers require retokenizing the Parquet text.",
+  "canonical_binary_tokenizer": {
+    "binary_compatible": true,
+    "hf_tokenizer": {
+      "bytes": 830111,
+      "path": "tokenizer/tokenizer.json",
+      "sha256": "3733307577230bb4802d2c774d8e2323f7f64e4139c13712736a57daf91bdda1"
+    },
+    "id": "minimal-en-12288",
+    "native_tokenizer": {
+      "bytes": 559301,
+      "path": "tokenizer/nanogpt-12k.json",
+      "sha256": "cae6edf5df4d3834d26f72f6a694399d295e22f1f365e7d57f0d451f1e22095d"
+    },
+    "special_tokens": {
+      "<|endoftext|>": 12285,
+      "<|im_end|>": 12287,
+      "<|im_start|>": 12286
+    },
+    "vocab_size": 12288
+  },
+  "config_sha256": "0699f9b5fd49810f174015be174f9e4894a17fe87a61413609f5d64a8a724aea",
+  "schema_version": 3
+}

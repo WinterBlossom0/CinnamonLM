@@ -1,0 +1,363 @@
+{
+  "compression": "zstd",
+  "config_sha256": "0699f9b5fd49810f174015be174f9e4894a17fe87a61413609f5d64a8a724aea",
+  "export": "hf-dataset-parquet",
+  "files": [
+    {
+      "bytes": 1152357499,
+      "path": "train/shard-00000.parquet",
+      "rows": 512000,
+      "sha256": "a88c51d42f3211c9e4c2020562386dec5685ee513286a68263baa4ca811ea989",
+      "split": "train"
+    },
+    {
+      "bytes": 1133878306,
+      "path": "train/shard-00001.parquet",
+      "rows": 512000,
+      "sha256": "d8a86512b0ef06b1519b8541ffc949bba3f3a1199d2685ec62399b3aecd163bf",
+      "split": "train"
+    },
+    {
+      "bytes": 745220914,
+      "path": "train/shard-00002.parquet",
+      "rows": 337154,
+      "sha256": "4009bcca39441dea016880e556783e67340f6bc49e91d542f6d06c2c01df52b0",
+      "split": "train"
+    },
+    {
+      "bytes": 8496944,
+      "path": "validation/shard-00000.parquet",
+      "rows": 3894,
+      "sha256": "dbdab0a481f04211e8506b7719ee1bc2c30bd5383725721d964f81afbbf598bd",
+      "split": "validation"
+    },
+    {
+      "bytes": 293763151,
+      "path": "anneal/shard-00000.parquet",
+      "rows": 160165,
+      "sha256": "d2227bb3af748be96a5c48869a3b40177280b455e39fbe06bc9f082835f954fd",
+      "split": "anneal"
+    }
+  ],
+  "reconciliation": {
+    "documents": 1525213,
+    "expected_tokens": 1986440772,
+    "tokens": 1986440772
+  },
+  "schema": {
+    "dtypes": [
+      "string",
+      "string",
+      "large_string",
+      "large_string"
+    ],
+    "fields": [
+      "document_id",
+      "source_id",
+      "text",
+      "metadata_json"
+    ],
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "schema_version": 3,
+  "shard_rows": 512000,
+  "sources": {
+    "cosmopedia-v2": {
+      "anneal": {
+        "boundary_document_tokens": 0,
+        "deviation_tokens": 0,
+        "documents": 0,
+        "eligible_documents": 0,
+        "eligible_tokens": 0,
+        "quota_tokens": 0,
+        "tokens": 0
+      },
+      "input": {
+        "documents": 203117,
+        "tokens": 175987332
+      },
+      "train": {
+        "documents": 202604,
+        "quota_tokens": 175543470,
+        "tokens": 175543470
+      },
+      "validation": {
+        "boundary_document_tokens": 974,
+        "deviation_tokens": 890,
+        "documents": 513,
+        "quota_tokens": 442972,
+        "tokens": 443862
+      }
+    },
+    "dclm-baseline": {
+      "anneal": {
+        "boundary_document_tokens": 0,
+        "deviation_tokens": 0,
+        "documents": 0,
+        "eligible_documents": 0,
+        "eligible_tokens": 0,
+        "quota_tokens": 0,
+        "tokens": 0
+      },
+      "input": {
+        "documents": 384165,
+        "tokens": 558749029
+      },
+      "train": {
+        "documents": 383116,
+        "quota_tokens": 557340828,
+        "tokens": 557340828
+      },
+      "validation": {
+        "boundary_document_tokens": 2421,
+        "deviation_tokens": 1794,
+        "documents": 1049,
+        "quota_tokens": 1406407,
+        "tokens": 1408201
+      }
+    },
+    "finemath-4plus": {
+      "anneal": {
+        "boundary_document_tokens": 2708,
+        "deviation_tokens": 799,
+        "documents": 37406,
+        "eligible_documents": 123242,
+        "eligible_tokens": 167114201,
+        "quota_tokens": 50000000,
+        "tokens": 50000799
+      },
+      "input": {
+        "documents": 123554,
+        "tokens": 167544101
+      },
+      "train": {
+        "documents": 85836,
+        "quota_tokens": 117113402,
+        "tokens": 117113402
+      },
+      "validation": {
+        "boundary_document_tokens": 8566,
+        "deviation_tokens": 8181,
+        "documents": 312,
+        "quota_tokens": 421719,
+        "tokens": 429900
+      }
+    },
+    "fineweb-edu": {
+      "anneal": {
+        "boundary_document_tokens": 11537,
+        "deviation_tokens": -4915,
+        "documents": 42204,
+        "eligible_documents": 159886,
+        "eligible_tokens": 190805076,
+        "quota_tokens": 50000000,
+        "tokens": 49995085
+      },
+      "input": {
+        "documents": 637180,
+        "tokens": 736405592
+      },
+      "train": {
+        "documents": 593408,
+        "quota_tokens": 684556140,
+        "tokens": 684556140
+      },
+      "validation": {
+        "boundary_document_tokens": 2115,
+        "deviation_tokens": 786,
+        "documents": 1568,
+        "quota_tokens": 1853581,
+        "tokens": 1854367
+      }
+    },
+    "pes2o-v2": {
+      "anneal": {
+        "boundary_document_tokens": 0,
+        "deviation_tokens": 0,
+        "documents": 0,
+        "eligible_documents": 0,
+        "eligible_tokens": 0,
+        "quota_tokens": 0,
+        "tokens": 0
+      },
+      "input": {
+        "documents": 7172,
+        "tokens": 49149744
+      },
+      "train": {
+        "documents": 7146,
+        "quota_tokens": 49015242,
+        "tokens": 49015242
+      },
+      "validation": {
+        "boundary_document_tokens": 11362,
+        "deviation_tokens": 10789,
+        "documents": 26,
+        "quota_tokens": 123713,
+        "tokens": 134502
+      }
+    },
+    "project-gutenberg": {
+      "anneal": {
+        "boundary_document_tokens": 0,
+        "deviation_tokens": 0,
+        "documents": 0,
+        "eligible_documents": 0,
+        "eligible_tokens": 0,
+        "quota_tokens": 0,
+        "tokens": 0
+      },
+      "input": {
+        "documents": 1002,
+        "tokens": 106196037
+      },
+      "train": {
+        "documents": 1000,
+        "quota_tokens": 105917418,
+        "tokens": 105917418
+      },
+      "validation": {
+        "boundary_document_tokens": 18632,
+        "deviation_tokens": 11317,
+        "documents": 2,
+        "quota_tokens": 267302,
+        "tokens": 278619
+      }
+    },
+    "stack-edu": {
+      "anneal": {
+        "boundary_document_tokens": 2863,
+        "deviation_tokens": 954,
+        "documents": 46571,
+        "eligible_documents": 108734,
+        "eligible_tokens": 118151802,
+        "quota_tokens": 50000000,
+        "tokens": 50000954
+      },
+      "input": {
+        "documents": 108998,
+        "tokens": 118451148
+      },
+      "train": {
+        "documents": 62163,
+        "quota_tokens": 68150848,
+        "tokens": 68150848
+      },
+      "validation": {
+        "boundary_document_tokens": 1642,
+        "deviation_tokens": 1197,
+        "documents": 264,
+        "quota_tokens": 298149,
+        "tokens": 299346
+      }
+    },
+    "stackexchange": {
+      "anneal": {
+        "boundary_document_tokens": 0,
+        "deviation_tokens": 0,
+        "documents": 0,
+        "eligible_documents": 0,
+        "eligible_tokens": 0,
+        "quota_tokens": 0,
+        "tokens": 0
+      },
+      "input": {
+        "documents": 19684,
+        "tokens": 16710150
+      },
+      "train": {
+        "documents": 19637,
+        "quota_tokens": 16667655,
+        "tokens": 16667655
+      },
+      "validation": {
+        "boundary_document_tokens": 1164,
+        "deviation_tokens": 434,
+        "documents": 47,
+        "quota_tokens": 42061,
+        "tokens": 42495
+      }
+    },
+    "wikinews-en": {
+      "anneal": {
+        "boundary_document_tokens": 0,
+        "deviation_tokens": 0,
+        "documents": 0,
+        "eligible_documents": 0,
+        "eligible_tokens": 0,
+        "quota_tokens": 0,
+        "tokens": 0
+      },
+      "input": {
+        "documents": 2046,
+        "tokens": 1066394
+      },
+      "train": {
+        "documents": 2039,
+        "quota_tokens": 1063343,
+        "tokens": 1063343
+      },
+      "validation": {
+        "boundary_document_tokens": 491,
+        "deviation_tokens": 367,
+        "documents": 7,
+        "quota_tokens": 2684,
+        "tokens": 3051
+      }
+    },
+    "wikipedia-en": {
+      "anneal": {
+        "boundary_document_tokens": 13646,
+        "deviation_tokens": -6568,
+        "documents": 33984,
+        "eligible_documents": 38189,
+        "eligible_tokens": 56038710,
+        "quota_tokens": 50000000,
+        "tokens": 49993432
+      },
+      "input": {
+        "documents": 38295,
+        "tokens": 56181245
+      },
+      "train": {
+        "documents": 4205,
+        "quota_tokens": 6045278,
+        "tokens": 6045278
+      },
+      "validation": {
+        "boundary_document_tokens": 3010,
+        "deviation_tokens": 1123,
+        "documents": 106,
+        "quota_tokens": 141412,
+        "tokens": 142535
+      }
+    }
+  },
+  "split_manifest_sha256": "a04fc5fc3d3fd8ce9e49fc5860f1ad6f6d73db3ece8c39f8661aacf30f451c27",
+  "splits": {
+    "anneal": {
+      "membership_sha256": "26fabafb5587fe998405b94cadf8bd6b0802b21b8ee30a9d84afcda82f3516d9",
+      "metadata_sha256": "51c4a689bcae58542b06c05aae59662db6e996d61859e2009207ef9332bb91cf",
+      "rows": 160165,
+      "shards": 1
+    },
+    "train": {
+      "membership_sha256": "917d5753a17fc2b12316bed35373e9e33c1c585d06ad7883b0e6ab82c6ec88c1",
+      "metadata_sha256": "b0c7f9b21568aba040c839aedb4dd65ca14ed9924c2f1be53ab8b3f1fb1b7e5b",
+      "rows": 1361154,
+      "shards": 3
+    },
+    "validation": {
+      "membership_sha256": "e1682e1636cde33d8a60651d774e20adfff4173c1cd72e9533ccc9cf0f1a641e",
+      "metadata_sha256": "7d78f123640d6306fd9f4f01cb2d7cd4d19f9b7173a6eeaa4af7480fdbb6627e",
+      "rows": 3894,
+      "shards": 1
+    }
+  },
+  "total_rows": 1525213
+}

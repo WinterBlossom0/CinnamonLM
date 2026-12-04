@@ -1,0 +1,798 @@
+{
+  "original_checksum_manifest": "manifests/files.sha256",
+  "original_checksums_verified": [
+    "LICENSE",
+    "README.md",
+    "anneal/shard-00000.parquet",
+    "manifests/decontamination.json",
+    "manifests/mixture.json",
+    "manifests/parquet-export-manifest.json",
+    "manifests/provenance.json",
+    "manifests/release-manifest.json",
+    "manifests/removals.parquet",
+    "manifests/source-data-manifest.json",
+    "manifests/source-files.sha256",
+    "manifests/split-manifest.json",
+    "manifests/tokenizers.json",
+    "train/shard-00000.parquet",
+    "train/shard-00001.parquet",
+    "train/shard-00002.parquet",
+    "validation/shard-00000.parquet"
+  ],
+  "scope": "Released train, anneal and validation text Parquet shards",
+  "word_definition": "Unicode \\w+ after NFKC, casefolding, and whitespace collapse",
+  "ftfy": "6.3.1",
+  "pyarrow": "25.0.0",
+  "rejected_ftfy_edits": {
+    "stack-edu-python:224638207ee8f85c869c8579a636c3ba00183c172a677f855846b5bbc845c59b": "Operator table contains intended multiplication and overbar symbols.",
+    "stack-edu-java:74cb99169c37b37cdd40a7c54e1842a3da77d0f01d28948276819f593ba007c3": "Decoder defines literal character-set lookup tables.",
+    "stack-edu-java:089a258ea92f1a073c625632e9c92c33f106af5a97ede63eb25823c8d286af2c": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-java:63b20c980facff29e739130bc8c841a0eaacd2a9b55b219d46700190e47a1a08": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-cpp:47d4e338d848e5f23662086742eab2dcf409a4eaad462e0a60a58b06ee69e3bb": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-java:8a64662d9a1d03549eff277ef0ffbc743ed5d26da4237df321c1f662f028dfd4": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-ruby:e8151a018001a80a69d5c2befa1d37dabaa369d0cc441326c945722bbcc20426": "String substitutions deliberately match the original mojibake.",
+    "stack-edu-cpp:27e0f5400564a0c98df75476a0cae3af97368de233accd5cfe55801f17295df0": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-c:24d156cdb657b03240abc29a6491853e7054391c501f8b6339c8d29b7ab61b76": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-java:c1003fcd42fe75d2bab307169c510824b3199d3d96a5ea4c7bca51f19c438efa": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-cpp:6c384ed50d2ccf0f1614f58542b00b55610b0f1131cbb7dbe7ba38968d949f4d": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-cpp:211133f3554bf1be5a8d1bb7db92833b7c0cd204f50be4398baf917dd4e06417": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-php:c9492686eb260e7264256d6199abff38e5ec3900753ef963b07b267248e4185b": "Encoding test fixtures deliberately contain malformed text.",
+    "stack-edu-cpp:26332157f56532bb8c7a0c0e99ad68b085741ba0c1ac3e3e2bb3edc0d79908ab": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-cpp:b83301e04a0810d32a9421f57bfcdf9faaf58cf76da31ba7d3363b99275b3ef1": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-cpp:d30a7a23b94e0c6621ce1fe7ac7fbaa8622b97537500d4865975f45dc6d7998b": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-c:9937b8810494441ec3ebdad475139c49933483be77a4de7015339bcd9d7268ba": "ftfy partially recoded a different legacy encoding and produced mixed-script text.",
+    "stack-edu-java:3e0178f8732bd707cd7e16574c07df6563a822918c0999ec2a1e5d89817786cc": "ftfy partially recoded a different legacy encoding and produced mixed-script text."
+  },
+  "rules": {
+    "ftfy_encoding": "ftfy.fix_encoding with replace_lossy_sequences=False; Gutenberg interiors excluded",
+    "residual_encoding_damage": "At least five selected residual encoding markers and at least one match per 1000 characters; train/anneal only",
+    "residual_pattern": "[\\ufffd\\x80-\\x9f]|Ã[Â\\ufffd]|â€(?=\\s|$)|ï¿(?=\\s|$)",
+    "numeric_phone_redaction": "Remove train/anneal documents with evidence of a non-contact numeric redaction in the remaining text; ambiguous contexts retained",
+    "gutenberg_boilerplate": "Preserve exact slices between standard, damaged or legacy Gutenberg boundaries",
+    "original_audit_overlap": "162 original pairs less 143 for the validation-only terms-of-use exception",
+    "validation_boilerplate": "Forum terms of use and a login link only (phpBB template); accounts for 143 original overlap pairs.",
+    "shared_validation_url": "Lowercase, remove HTTP(S) and www., drop fragments and trailing slashes; use original validation URLs",
+    "post_transform_overlap": "Remove newly retrieved near-copy or exact pairs before writing"
+  },
+  "split_totals": {
+    "validation": {
+      "documents_before": 3894,
+      "words_before": 3180775,
+      "documents_after": 3893,
+      "words_after": 3180413,
+      "unchanged": 3880,
+      "phone_documents_before": 64,
+      "phone_documents_after": 64,
+      "documents_after_with_residual_markers": 6,
+      "changed": 13,
+      "ftfy_encoding": 11,
+      "removed": 1,
+      "validation_boilerplate": 1,
+      "start_marker": 1,
+      "end_marker": 2,
+      "gutenberg_boilerplate": 2,
+      "reviewed_damaged_start": 1
+    },
+    "train": {
+      "documents_before": 1361154,
+      "words_before": 1138197546,
+      "documents_after": 1358359,
+      "words_after": 1128256464,
+      "unchanged": 1351560,
+      "phone_documents_before": 23944,
+      "phone_documents_after": 21362,
+      "removed": 2795,
+      "numeric_phone_redaction": 2566,
+      "documents_after_with_residual_markers": 1034,
+      "changed": 6799,
+      "ftfy_encoding": 5887,
+      "phone_documents_after_with_ambiguous_context": 5084,
+      "residual_encoding_damage": 214,
+      "original_audit_overlap": 14,
+      "shared_validation_url": 3,
+      "ftfy_edits_rejected_after_review": 11,
+      "start_marker": 870,
+      "end_marker": 995,
+      "gutenberg_boilerplate": 1000,
+      "truncated_start_marker": 44,
+      "damaged_start_marker_tail": 48,
+      "missing_end_marker": 1,
+      "reviewed_damaged_start": 38,
+      "reviewed_damaged_end": 4
+    },
+    "anneal": {
+      "documents_before": 160165,
+      "words_before": 107643125,
+      "documents_after": 159765,
+      "words_after": 106801465,
+      "unchanged": 158856,
+      "changed": 909,
+      "ftfy_encoding": 917,
+      "phone_documents_before": 1276,
+      "phone_documents_after": 909,
+      "phone_documents_after_with_ambiguous_context": 285,
+      "removed": 400,
+      "numeric_phone_redaction": 365,
+      "residual_encoding_damage": 30,
+      "documents_after_with_residual_markers": 75,
+      "ftfy_edits_rejected_after_review": 7,
+      "original_audit_overlap": 5
+    }
+  },
+  "by_split_and_source": {
+    "validation": {
+      "fineweb-edu": {
+        "documents_before": 1568,
+        "words_before": 1241983,
+        "documents_after": 1568,
+        "words_after": 1241978,
+        "unchanged": 1564,
+        "phone_documents_before": 40,
+        "phone_documents_after": 40,
+        "documents_after_with_residual_markers": 1,
+        "changed": 4,
+        "ftfy_encoding": 4
+      },
+      "cosmopedia-v2": {
+        "documents_before": 513,
+        "words_before": 286179,
+        "documents_after": 513,
+        "words_after": 286179,
+        "unchanged": 513
+      },
+      "dclm-baseline": {
+        "documents_before": 1049,
+        "words_before": 932130,
+        "documents_after": 1048,
+        "words_after": 931969,
+        "unchanged": 1045,
+        "phone_documents_before": 20,
+        "phone_documents_after": 20,
+        "changed": 3,
+        "ftfy_encoding": 3,
+        "documents_after_with_residual_markers": 2,
+        "removed": 1,
+        "validation_boilerplate": 1
+      },
+      "wikipedia-en": {
+        "documents_before": 106,
+        "words_before": 85002,
+        "documents_after": 106,
+        "words_after": 85002,
+        "unchanged": 106
+      },
+      "stack-edu": {
+        "documents_before": 264,
+        "words_before": 91760,
+        "documents_after": 264,
+        "words_after": 91760,
+        "unchanged": 264
+      },
+      "finemath-4plus": {
+        "documents_before": 312,
+        "words_before": 251323,
+        "documents_after": 312,
+        "words_after": 251316,
+        "unchanged": 309,
+        "changed": 3,
+        "ftfy_encoding": 3,
+        "phone_documents_before": 4,
+        "phone_documents_after": 4,
+        "documents_after_with_residual_markers": 1
+      },
+      "pes2o-v2": {
+        "documents_before": 26,
+        "words_before": 87009,
+        "documents_after": 26,
+        "words_after": 87006,
+        "unchanged": 25,
+        "documents_after_with_residual_markers": 2,
+        "changed": 1,
+        "ftfy_encoding": 1
+      },
+      "stackexchange": {
+        "documents_before": 47,
+        "words_before": 25296,
+        "documents_after": 47,
+        "words_after": 25296,
+        "unchanged": 47
+      },
+      "project-gutenberg": {
+        "documents_before": 2,
+        "words_before": 177987,
+        "documents_after": 2,
+        "words_after": 177801,
+        "start_marker": 1,
+        "end_marker": 2,
+        "changed": 2,
+        "gutenberg_boilerplate": 2,
+        "reviewed_damaged_start": 1
+      },
+      "wikinews-en": {
+        "documents_before": 7,
+        "words_before": 2106,
+        "documents_after": 7,
+        "words_after": 2106,
+        "unchanged": 7
+      }
+    },
+    "train": {
+      "fineweb-edu": {
+        "documents_before": 593408,
+        "words_before": 456467761,
+        "documents_after": 591992,
+        "words_after": 450783197,
+        "unchanged": 589855,
+        "phone_documents_before": 14069,
+        "phone_documents_after": 12729,
+        "removed": 1416,
+        "numeric_phone_redaction": 1338,
+        "documents_after_with_residual_markers": 340,
+        "changed": 2137,
+        "ftfy_encoding": 2160,
+        "phone_documents_after_with_ambiguous_context": 2303,
+        "residual_encoding_damage": 74,
+        "original_audit_overlap": 4,
+        "shared_validation_url": 1
+      },
+      "dclm-baseline": {
+        "documents_before": 383116,
+        "words_before": 370163727,
+        "documents_after": 382474,
+        "words_after": 367971174,
+        "unchanged": 380636,
+        "phone_documents_before": 8517,
+        "phone_documents_after": 7942,
+        "changed": 1838,
+        "ftfy_encoding": 1886,
+        "phone_documents_after_with_ambiguous_context": 2442,
+        "documents_after_with_residual_markers": 420,
+        "removed": 642,
+        "numeric_phone_redaction": 571,
+        "residual_encoding_damage": 69,
+        "shared_validation_url": 2,
+        "original_audit_overlap": 1
+      },
+      "cosmopedia-v2": {
+        "documents_before": 202604,
+        "words_before": 112825291,
+        "documents_after": 202567,
+        "words_after": 112801632,
+        "unchanged": 202566,
+        "documents_after_with_residual_markers": 44,
+        "phone_documents_before": 80,
+        "phone_documents_after": 61,
+        "removed": 37,
+        "residual_encoding_damage": 18,
+        "numeric_phone_redaction": 19,
+        "phone_documents_after_with_ambiguous_context": 9,
+        "changed": 1,
+        "ftfy_encoding": 1
+      },
+      "stack-edu": {
+        "documents_before": 62163,
+        "words_before": 21538288,
+        "documents_after": 62144,
+        "words_after": 21517344,
+        "unchanged": 62134,
+        "phone_documents_before": 101,
+        "phone_documents_after": 85,
+        "phone_documents_after_with_ambiguous_context": 56,
+        "ftfy_edits_rejected_after_review": 11,
+        "documents_after_with_residual_markers": 20,
+        "removed": 19,
+        "numeric_phone_redaction": 16,
+        "changed": 10,
+        "ftfy_encoding": 10,
+        "residual_encoding_damage": 3
+      },
+      "project-gutenberg": {
+        "documents_before": 1000,
+        "words_before": 65065706,
+        "phone_documents_before": 13,
+        "documents_after": 997,
+        "words_after": 64738830,
+        "start_marker": 870,
+        "end_marker": 995,
+        "changed": 997,
+        "gutenberg_boilerplate": 1000,
+        "truncated_start_marker": 44,
+        "damaged_start_marker_tail": 48,
+        "missing_end_marker": 1,
+        "phone_documents_after": 2,
+        "phone_documents_after_with_ambiguous_context": 2,
+        "reviewed_damaged_start": 38,
+        "removed": 3,
+        "numeric_phone_redaction": 3,
+        "reviewed_damaged_end": 4
+      },
+      "pes2o-v2": {
+        "documents_before": 7146,
+        "words_before": 31383361,
+        "documents_after": 7109,
+        "words_after": 31260869,
+        "unchanged": 7031,
+        "phone_documents_before": 65,
+        "removed": 37,
+        "numeric_phone_redaction": 29,
+        "changed": 78,
+        "ftfy_encoding": 78,
+        "documents_after_with_residual_markers": 83,
+        "phone_documents_after": 36,
+        "phone_documents_after_with_ambiguous_context": 27,
+        "residual_encoding_damage": 8
+      },
+      "finemath-4plus": {
+        "documents_before": 85836,
+        "words_before": 66830074,
+        "documents_after": 85237,
+        "words_after": 65309748,
+        "unchanged": 83516,
+        "changed": 1721,
+        "ftfy_encoding": 1735,
+        "phone_documents_before": 1045,
+        "removed": 599,
+        "numeric_phone_redaction": 551,
+        "original_audit_overlap": 8,
+        "phone_documents_after": 492,
+        "phone_documents_after_with_ambiguous_context": 233,
+        "residual_encoding_damage": 40,
+        "documents_after_with_residual_markers": 118
+      },
+      "stackexchange": {
+        "documents_before": 19637,
+        "words_before": 9612782,
+        "documents_after": 19600,
+        "words_after": 9577660,
+        "unchanged": 19583,
+        "changed": 17,
+        "ftfy_encoding": 17,
+        "phone_documents_before": 46,
+        "removed": 37,
+        "numeric_phone_redaction": 35,
+        "phone_documents_after": 11,
+        "phone_documents_after_with_ambiguous_context": 10,
+        "documents_after_with_residual_markers": 9,
+        "residual_encoding_damage": 2
+      },
+      "wikipedia-en": {
+        "documents_before": 4205,
+        "words_before": 3596750,
+        "documents_after": 4201,
+        "words_after": 3582470,
+        "unchanged": 4201,
+        "phone_documents_before": 7,
+        "removed": 4,
+        "numeric_phone_redaction": 4,
+        "phone_documents_after": 3,
+        "phone_documents_after_with_ambiguous_context": 2
+      },
+      "wikinews-en": {
+        "documents_before": 2039,
+        "words_before": 713806,
+        "documents_after": 2038,
+        "words_after": 713540,
+        "unchanged": 2038,
+        "removed": 1,
+        "original_audit_overlap": 1,
+        "phone_documents_before": 1,
+        "phone_documents_after": 1
+      }
+    },
+    "anneal": {
+      "stack-edu": {
+        "documents_before": 46571,
+        "words_before": 15938449,
+        "documents_after": 46548,
+        "words_after": 15913498,
+        "unchanged": 46544,
+        "changed": 4,
+        "ftfy_encoding": 4,
+        "phone_documents_before": 66,
+        "phone_documents_after": 53,
+        "phone_documents_after_with_ambiguous_context": 39,
+        "removed": 23,
+        "numeric_phone_redaction": 13,
+        "residual_encoding_damage": 9,
+        "documents_after_with_residual_markers": 15,
+        "ftfy_edits_rejected_after_review": 7,
+        "original_audit_overlap": 1
+      },
+      "fineweb-edu": {
+        "documents_before": 42204,
+        "words_before": 33284443,
+        "documents_after": 42099,
+        "words_after": 32921376,
+        "unchanged": 41968,
+        "phone_documents_before": 749,
+        "phone_documents_after": 646,
+        "phone_documents_after_with_ambiguous_context": 136,
+        "changed": 131,
+        "ftfy_encoding": 132,
+        "removed": 105,
+        "numeric_phone_redaction": 103,
+        "residual_encoding_damage": 1,
+        "documents_after_with_residual_markers": 22,
+        "original_audit_overlap": 1
+      },
+      "wikipedia-en": {
+        "documents_before": 33984,
+        "words_before": 29844298,
+        "documents_after": 33966,
+        "words_after": 29823654,
+        "unchanged": 33965,
+        "phone_documents_before": 40,
+        "phone_documents_after": 23,
+        "phone_documents_after_with_ambiguous_context": 18,
+        "removed": 18,
+        "numeric_phone_redaction": 17,
+        "changed": 1,
+        "ftfy_encoding": 1,
+        "documents_after_with_residual_markers": 2,
+        "original_audit_overlap": 1
+      },
+      "finemath-4plus": {
+        "documents_before": 37406,
+        "words_before": 28575935,
+        "documents_after": 37152,
+        "words_after": 28142937,
+        "unchanged": 36379,
+        "changed": 773,
+        "ftfy_encoding": 780,
+        "phone_documents_before": 421,
+        "phone_documents_after": 187,
+        "removed": 254,
+        "numeric_phone_redaction": 232,
+        "documents_after_with_residual_markers": 36,
+        "phone_documents_after_with_ambiguous_context": 92,
+        "residual_encoding_damage": 20,
+        "original_audit_overlap": 2
+      }
+    }
+  },
+  "counts_by_step_split_source": {
+    "ftfy_encoding": {
+      "validation": {
+        "finemath-4plus": 3,
+        "dclm-baseline": 3,
+        "fineweb-edu": 4,
+        "pes2o-v2": 1
+      },
+      "train": {
+        "finemath-4plus": 1735,
+        "dclm-baseline": 1886,
+        "fineweb-edu": 2160,
+        "pes2o-v2": 78,
+        "stackexchange": 17,
+        "stack-edu": 10,
+        "cosmopedia-v2": 1
+      },
+      "anneal": {
+        "finemath-4plus": 780,
+        "stack-edu": 4,
+        "fineweb-edu": 132,
+        "wikipedia-en": 1
+      }
+    },
+    "gutenberg_boilerplate": {
+      "validation": {
+        "project-gutenberg": 2
+      },
+      "train": {
+        "project-gutenberg": 1000
+      }
+    },
+    "validation_boilerplate": {
+      "validation": {
+        "dclm-baseline": 1
+      }
+    },
+    "numeric_phone_redaction": {
+      "train": {
+        "pes2o-v2": 29,
+        "fineweb-edu": 1338,
+        "finemath-4plus": 551,
+        "dclm-baseline": 571,
+        "stackexchange": 35,
+        "cosmopedia-v2": 19,
+        "stack-edu": 16,
+        "wikipedia-en": 4,
+        "project-gutenberg": 3
+      },
+      "anneal": {
+        "finemath-4plus": 232,
+        "fineweb-edu": 103,
+        "wikipedia-en": 17,
+        "stack-edu": 13
+      }
+    },
+    "original_audit_overlap": {
+      "train": {
+        "finemath-4plus": 8,
+        "wikinews-en": 1,
+        "fineweb-edu": 4,
+        "dclm-baseline": 1
+      },
+      "anneal": {
+        "stack-edu": 1,
+        "finemath-4plus": 2,
+        "fineweb-edu": 1,
+        "wikipedia-en": 1
+      }
+    },
+    "residual_encoding_damage": {
+      "train": {
+        "finemath-4plus": 40,
+        "dclm-baseline": 69,
+        "fineweb-edu": 74,
+        "cosmopedia-v2": 18,
+        "pes2o-v2": 8,
+        "stackexchange": 2,
+        "stack-edu": 3
+      },
+      "anneal": {
+        "fineweb-edu": 1,
+        "stack-edu": 9,
+        "finemath-4plus": 20
+      }
+    },
+    "shared_validation_url": {
+      "train": {
+        "fineweb-edu": 1,
+        "dclm-baseline": 2
+      }
+    }
+  },
+  "unique_removed": 3196,
+  "unique_changed": 7721,
+  "examples": {
+    "finemath-4plus/ftfy_encoding": {
+      "document_id": "finemath-4plus:40e1c3ec38ca5d6e771725edfde30601de4c4c68fef95183c32fa477919227c2",
+      "before": "th Party National Standards Program and features aÂ rap songÂ to help students remember how to conve",
+      "after": "th Party National Standards Program and features a rap song to help students remember how to convert"
+    },
+    "dclm-baseline/ftfy_encoding": {
+      "document_id": "dclm-baseline:e04875716709c02d0c9c6e1b4ce5b1a2465dcea03bbef390d12e26a856d5845b",
+      "before": "is intros, it made these specials uniquely Disney.Â  So the special finally opens on the recreation ",
+      "after": "is intros, it made these specials uniquely Disney.  So the special finally opens on the recreation o"
+    },
+    "fineweb-edu/ftfy_encoding": {
+      "document_id": "fineweb-edu:4af01c59da4ea55e5403aa47a124ce24bab31b3754baf8179a94885c42383ba2",
+      "before": "wers to these new problems.\nCharacteristics of OR\nÂ· OR approaches problem solving and decision maki",
+      "after": "wers to these new problems.\nCharacteristics of OR\n· OR approaches problem solving and decision makin"
+    },
+    "project-gutenberg/gutenberg_boilerplate": {
+      "document_id": "project-gutenberg:2888d4f1feabe7a43cad81a42ef504e41d10cfd532c83b0b6a24098daee1a2f5",
+      "before": "59-1\n\n*** START OF THIS PROJECT GUTENBERG EBOOK EDINBURGH JOURNAL ***\n\n\n\n\nProduced by Malcolm Farmer, Richard J. Shiffer and the\nOnline Dist",
+      "after": "\n\n\n\nProduced by Malcolm Farmer, Richard J. Shiffer and the\nOnline Dist"
+    },
+    "pes2o-v2/ftfy_encoding": {
+      "document_id": "pes2o-v2:4d9829537b5cd31193de7a734322b09ec4cd233539b0cba071e66f9fce1516e1",
+      "before": "tials A ab and A ′ij have an even degree while theÃ ai andÃ ′ia have an odd degree. The diagonal A a",
+      "after": "tials A ab and A ′ij have an even degree while theà ai andà ′ia have an odd degree. The diagonal A a"
+    },
+    "dclm-baseline/validation_boilerplate": {
+      "document_id": "dclm-baseline:af12024df166ccc4169a2b1e45aa62798690d9c2de85964a31476e69df12b586"
+    },
+    "validation/gutenberg_boilerplate": {
+      "document_id": "project-gutenberg:e2e9435d23be065346ecfdebeb3c05af2b192708b582db248e96b1e63f4a8075",
+      "before": "** START OF THIS PROJECT GUTENBERG EBOOK GLIMPSES OF THREE COASTS ***\n\n\n\n\nProduced by Melissa McDaniel and the Online Distributed\nProofreadi",
+      "after": "\n\n\n\nProduced by Melissa McDaniel and the Online Distributed\nProofreadi"
+    },
+    "pes2o-v2/numeric_phone_redaction": {
+      "document_id": "pes2o-v2:42ce438822a78ad357e11ed98948b99239cda91d17a24798ea9c3d594ad32569",
+      "before": "00  800  3900  400  2800  <PHONE> 4000 1100  <PHONE> 5800 -: detection limit [<2 μg] of DEP was 8",
+      "after": null
+    },
+    "fineweb-edu/numeric_phone_redaction": {
+      "document_id": "fineweb-edu:36d73aba57304e62f7142412ce9c19a5944efb7d95e9b5adfcbf34e9c1fb1e92",
+      "before": "arning. Dev. Sci. 12(1):182–7. doi:10.1111/j.<PHONE>.00764.x\n ↑ Goldin-Meadow, S., and Singer, M.",
+      "after": null
+    },
+    "finemath-4plus/numeric_phone_redaction": {
+      "document_id": "finemath-4plus:1dc3fb5fed3994950dc7a4d0dbacac4056f22b350530306c0f037f9a89b5c57b",
+      "before": "        0.785\nbcd_0      <PHONE> 0000        <PHONE> 1000          these are shown in\nbcd_1      ",
+      "after": null
+    },
+    "finemath-4plus/original_audit_overlap": {
+      "document_id": "finemath-4plus:ced599f42ddb6763ed19ca5d7df22c2639e259420ccf2aee696c022ab49fd900"
+    },
+    "stackexchange/ftfy_encoding": {
+      "document_id": "stackexchange:72e3e0575d21c670b8f383da5d738163d76a8e4f8e43b7848c4c161401b334ae",
+      "before": "ct. According to VBScript, character code 199 is:\nï¿½\n\nHowever, when using something like Javascript",
+      "after": "ct. According to VBScript, character code 199 is:\n�\n\nHowever, when using something like Javascript's"
+    },
+    "dclm-baseline/numeric_phone_redaction": {
+      "document_id": "dclm-baseline:30334badd9f6441d0d196d52ff145301db4e7ee5e0376eda1b7f2e15a4c5b9eb",
+      "before": "acol. Ther. 24 Suppl 1: 17–22. doi:10.1111/j.<PHONE>.03071.x. PMID 16939425.\n\nExternal links[edit",
+      "after": null
+    },
+    "finemath-4plus/residual_encoding_damage": {
+      "document_id": "finemath-4plus:156e2b05dad6822a40246be2b7e75add1d0e777d215e90ad8dca3e2019284d39",
+      "before": "ate Maths essays\n\n1. ## Extended Essay- Math\n\n'D(r�Mm*G�E� ��r\"@\"\"'��! r�PT(r)`�-! 'b�3/4{�.(r)�S'��",
+      "after": null
+    },
+    "dclm-baseline/residual_encoding_damage": {
+      "document_id": "dclm-baseline:84330cdc32ce74580fdf08d92a6a35f6d5921b65f5d1b4af269f038e50a1715f",
+      "before": " via FcγRIIIB and Mac-1. J. Immunol. 193 (4), 1954�. doi:10.4049/jimmunol.1400478\n\nChen, W., Lou, J.",
+      "after": null
+    },
+    "fineweb-edu/residual_encoding_damage": {
+      "document_id": "fineweb-edu:ecb590e82a68396a41e976003b9e60b96755eeed5236cc72c0214ed7533b078d",
+      "before": " in the Middle East, get much less than they need.â€\nAnd the effects of a warmer world will likely i",
+      "after": null
+    },
+    "stackexchange/numeric_phone_redaction": {
+      "document_id": "stackexchange:a8e7801f91c36a09900665bfd9708f8ddfd7774a5bbe16f640650d35035b132b",
+      "before": " type_6 type_7 type_8 type_9\n# 1   1 <PHONE>.<PHONE> 4118.106      0      0      1      2      0 ",
+      "after": null
+    },
+    "cosmopedia-v2/residual_encoding_damage": {
+      "document_id": "cosmopedia-v2:ff1382c8649309f720738b595307e26b246131946cd472f6b39b2f6764f2d9ad",
+      "before": " can use on their computers, tablets, and phones. �������Imagine having an amazing idea for a new ap",
+      "after": null
+    },
+    "wikinews-en/original_audit_overlap": {
+      "document_id": "wikinews-en:64d721aeac423b288eb8e142f417cb967e871b33ab36a1aae4998d86def8591b"
+    },
+    "fineweb-edu/original_audit_overlap": {
+      "document_id": "fineweb-edu:37f044c2f85dbeb034a3eabb0771076f73b14f8c4860666aa7f0d8ef6a0d2445"
+    },
+    "cosmopedia-v2/numeric_phone_redaction": {
+      "document_id": "cosmopedia-v2:d78c5d0ee3ccf33312cc41cd2cedd0af66223ecab51874f4ecf68d97bfc610e3",
+      "before": "'\nline2 = '2 25544  51.6416 245.1760 0006703 <PHONE>.1081 15.49025761165048'\ntle_sat = load.tle(l",
+      "after": null
+    },
+    "stack-edu/numeric_phone_redaction": {
+      "document_id": "stack-edu-ruby:3f259392832a7cb44c59b3a951378dd29c8dba5e4ddbeb1cc3ee03fb2dce5425",
+      "before": ".net/2027.42/67268 sometimes.  Also hdl:1839/<PHONE>-0009-3C7E-F\n      # it seems like they do no",
+      "after": null
+    },
+    "wikipedia-en/numeric_phone_redaction": {
+      "document_id": "wikipedia-en:1a5b0a73ca45732960dc36487c35145bb8c3df4a3c6a78ff628e06d695c76aae",
+      "before": "t Stories,\" Persephone Books Ltd. 2012, ISBN <PHONE>-905 is a collection of short stories written",
+      "after": null
+    },
+    "pes2o-v2/residual_encoding_damage": {
+      "document_id": "pes2o-v2:3f2b2ccfcae918753194910a935c8094fe5f8ccf3e9896da9999a2b4daf2dbe6",
+      "before": " multiple myeloma (MM), this has led to the identi�cation of molecular alterations affecting growth ",
+      "after": null
+    },
+    "stack-edu/ftfy_encoding": {
+      "document_id": "stack-edu-sql:456a880f30f6ab43999243661ff132a12c60c5f8428668e29440f115daa4dc6f",
+      "before": "coconut milk, cream or almond milk'),\n(895, 151, 'Â½ tsp baking soda'),\n(896, 151, '1 tsp cream of t",
+      "after": "coconut milk, cream or almond milk'),\n(895, 151, '½ tsp baking soda'),\n(896, 151, '1 tsp cream of ta"
+    },
+    "cosmopedia-v2/ftfy_encoding": {
+      "document_id": "cosmopedia-v2:27b9a5d43a8c111ee4625b0a4543372c5666d6b5ea5ec954dd2ba38ec94039a3",
+      "before": "the novel \"The Mountains Sing\" by Nguyá» n Phan Quáº¿ Mai, which showcases how characters navigate p",
+      "after": "the novel \"The Mountains Sing\" by Nguyá» n Phan Quế Mai, which showcases how characters navigate per"
+    },
+    "project-gutenberg/numeric_phone_redaction": {
+      "document_id": "project-gutenberg:c53e136180e29462b1b82a2f104b35fdbd6aa632e11b283dd574b281cf8cd281",
+      "before": "d\nsome useful horses to be ridden. The years <PHONE> and 1900\nwere great for the Beresford stable",
+      "after": null
+    },
+    "fineweb-edu/shared_validation_url": {
+      "document_id": "fineweb-edu:01b2289a73b55ec35cd75738bc91a0d84f1da2c5f875254bb32b5c5d4bbd0044"
+    },
+    "stackexchange/residual_encoding_damage": {
+      "document_id": "stackexchange:f4b075e8324f6499732ee4b5a0af00adb09669d8e809fa0ad36f9a2db533b43b",
+      "before": "tri_encode(names$city, \"ASCII\", \"UTF-8\")\n[1] \"Balo��i\"       \"R��ga\"         \"Kr��slava\"     \"BAB��T",
+      "after": null
+    },
+    "stack-edu/residual_encoding_damage": {
+      "document_id": "stack-edu-java:2d123a4d809fc37fe55339f2b136c7ec2a1d8414d4d1179c05fa398e499b370a",
+      "before": "      tintManager.setStatusBarTintResource(0);//״̬���ޱ���\n    }\n\n    @Override\n    protected void on",
+      "after": null
+    },
+    "dclm-baseline/shared_validation_url": {
+      "document_id": "dclm-baseline:720609df9fedc3bd96c64b22124bb497aaba3e3b0c00d808297c9f59861910b1"
+    },
+    "dclm-baseline/original_audit_overlap": {
+      "document_id": "dclm-baseline:720609df9fedc3bd96c64b22124bb497aaba3e3b0c00d808297c9f59861910b1"
+    },
+    "wikipedia-en/ftfy_encoding": {
+      "document_id": "wikipedia-en:25a673237edbb1615c6448374705b3c58905a223caa5b3b4f77eaadaa1f14fcf",
+      "before": "the dual abelian variety Â.\n\nThis construction of Â extends to any field K of characteristic zero. I",
+      "after": "the dual abelian variety Â.\n\nThis construction of  extends to any field K of characteristic zero. In"
+    },
+    "stack-edu/original_audit_overlap": {
+      "document_id": "stack-edu-python:8cacd1d5ccece8cad81cfbebdbca9cd471148eb085162d5c818588518d3a3a60"
+    },
+    "wikipedia-en/original_audit_overlap": {
+      "document_id": "wikipedia-en:731b98e9ec973372fd7cfa495308f5cd5f62111d3873d383c8dc9b7c06f05ff8"
+    }
+  },
+  "shards": [
+    {
+      "path": "validation/shard-00000.parquet",
+      "sha256_before": "dbdab0a481f04211e8506b7719ee1bc2c30bd5383725721d964f81afbbf598bd",
+      "sha256": "46a461d82d0f8274c5a1cfb19b2a1a5084eedfbfbb3d3f09734193a4856b1975",
+      "documents_before": 3894,
+      "documents_after": 3893,
+      "separate_process_rows_verified": 3893,
+      "rewrite_peak_rss_mib": 233.21484375,
+      "verifier_peak_rss_mib": 233.21484375
+    },
+    {
+      "path": "train/shard-00000.parquet",
+      "sha256_before": "a88c51d42f3211c9e4c2020562386dec5685ee513286a68263baa4ca811ea989",
+      "sha256": "8aa1ce876b94a1c604683b26ff0930c2b544e1397107bc31a979b270bb4fcd30",
+      "documents_before": 512000,
+      "documents_after": 510925,
+      "separate_process_rows_verified": 510925,
+      "rewrite_peak_rss_mib": 1841.75390625,
+      "verifier_peak_rss_mib": 1762.48828125
+    },
+    {
+      "path": "train/shard-00001.parquet",
+      "sha256_before": "d8a86512b0ef06b1519b8541ffc949bba3f3a1199d2685ec62399b3aecd163bf",
+      "sha256": "1824d37f53e7c588e0d817eae20f5276ec0748440f95d8a2b944400256d2b82b",
+      "documents_before": 512000,
+      "documents_after": 510954,
+      "separate_process_rows_verified": 510954,
+      "rewrite_peak_rss_mib": 1814.21484375,
+      "verifier_peak_rss_mib": 1814.21484375
+    },
+    {
+      "path": "train/shard-00002.parquet",
+      "sha256_before": "4009bcca39441dea016880e556783e67340f6bc49e91d542f6d06c2c01df52b0",
+      "sha256": "42cbe671e11050dd50d0755473664bf7317f5238d3faa44b389cb19eafa008a0",
+      "documents_before": 337154,
+      "documents_after": 336480,
+      "separate_process_rows_verified": 336480,
+      "rewrite_peak_rss_mib": 1402.29296875,
+      "verifier_peak_rss_mib": 1372.63671875
+    },
+    {
+      "path": "anneal/shard-00000.parquet",
+      "sha256_before": "d2227bb3af748be96a5c48869a3b40177280b455e39fbe06bc9f082835f954fd",
+      "sha256": "b00654086457d938889fdc537eaabbece9dada2ac56c9183fdd94342b0984817",
+      "documents_before": 160165,
+      "documents_after": 159765,
+      "separate_process_rows_verified": 159765,
+      "rewrite_peak_rss_mib": 927.82421875,
+      "verifier_peak_rss_mib": 926.08984375
+    }
+  ],
+  "ledger_sha256": "ba726905bd790a676e23520e495b06ca7f771a5d0e38ca6d09f4be73c6a3d83e",
+  "post_clean_overlap_audit": [
+    {
+      "shard": "train/shard-00000.parquet",
+      "documents_scanned": 510925,
+      "candidate_pairs": 1644,
+      "flagged_pairs": [],
+      "normalized_exact_matches": [],
+      "shared_urls": [],
+      "peak_rss_mib": 1666.82421875
+    },
+    {
+      "shard": "train/shard-00001.parquet",
+      "documents_scanned": 510954,
+      "candidate_pairs": 1384,
+      "flagged_pairs": [],
+      "normalized_exact_matches": [],
+      "shared_urls": [],
+      "peak_rss_mib": 1651.24609375
+    },
+    {
+      "shard": "train/shard-00002.parquet",
+      "documents_scanned": 336480,
+      "candidate_pairs": 1377,
+      "flagged_pairs": [],
+      "normalized_exact_matches": [],
+      "shared_urls": [],
+      "peak_rss_mib": 1263.12109375
+    },
+    {
+      "shard": "anneal/shard-00000.parquet",
+      "documents_scanned": 159765,
+      "candidate_pairs": 1463,
+      "flagged_pairs": [],
+      "normalized_exact_matches": [],
+      "shared_urls": [],
+      "peak_rss_mib": 929.21484375
+    }
+  ]
+}

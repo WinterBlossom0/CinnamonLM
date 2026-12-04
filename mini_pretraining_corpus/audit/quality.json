@@ -1,0 +1,1720 @@
+{
+  "stats": {
+    "validation/fineweb-edu": {
+      "docs": 1568,
+      "docs:<PHONE>": 40,
+      "occurrences:<PHONE>": 67,
+      "docs:<EMAIL>": 25,
+      "occurrences:<EMAIL>": 30,
+      "mojibake_pattern_docs": 3,
+      "mojibake_pattern_occurrences": 4,
+      "docs:<IP_ADDRESS>": 1,
+      "occurrences:<IP_ADDRESS>": 1
+    },
+    "validation/cosmopedia-v2": {
+      "docs": 513,
+      "docs:<EMAIL>": 1,
+      "occurrences:<EMAIL>": 1
+    },
+    "validation/dclm-baseline": {
+      "docs": 1049,
+      "docs:<PHONE>": 20,
+      "occurrences:<PHONE>": 31,
+      "docs:<EMAIL>": 12,
+      "occurrences:<EMAIL>": 23,
+      "mojibake_pattern_docs": 3,
+      "mojibake_pattern_occurrences": 6,
+      "docs:<IP_ADDRESS>": 1,
+      "occurrences:<IP_ADDRESS>": 1
+    },
+    "validation/wikipedia-en": {
+      "docs": 106
+    },
+    "validation/stack-edu": {
+      "docs": 264,
+      "docs:<EMAIL>": 13,
+      "occurrences:<EMAIL>": 21,
+      "docs:<IP_ADDRESS>": 4,
+      "occurrences:<IP_ADDRESS>": 28,
+      "docs:<SECRET>": 1,
+      "occurrences:<SECRET>": 1
+    },
+    "validation/finemath-4plus": {
+      "docs": 312,
+      "mojibake_pattern_docs": 2,
+      "mojibake_pattern_occurrences": 13,
+      "docs:<PHONE>": 4,
+      "occurrences:<PHONE>": 14,
+      "docs:<EMAIL>": 3,
+      "occurrences:<EMAIL>": 4,
+      "docs:<IP_ADDRESS>": 2,
+      "occurrences:<IP_ADDRESS>": 5
+    },
+    "validation/pes2o-v2": {
+      "docs": 26,
+      "docs:<EMAIL>": 2,
+      "occurrences:<EMAIL>": 2
+    },
+    "validation/stackexchange": {
+      "docs": 47
+    },
+    "validation/project-gutenberg": {
+      "docs": 2
+    },
+    "validation/wikinews-en": {
+      "docs": 7
+    },
+    "train/fineweb-edu": {
+      "docs": 593408,
+      "docs:<PHONE>": 14069,
+      "occurrences:<PHONE>": 22300,
+      "docs:<EMAIL>": 8128,
+      "occurrences:<EMAIL>": 10663,
+      "mojibake_pattern_docs": 1617,
+      "mojibake_pattern_occurrences": 10636,
+      "docs:<IP_ADDRESS>": 876,
+      "occurrences:<IP_ADDRESS>": 3692,
+      "docs:<SECRET>": 52,
+      "occurrences:<SECRET>": 60
+    },
+    "train/dclm-baseline": {
+      "docs": 383116,
+      "docs:<EMAIL>": 3536,
+      "occurrences:<EMAIL>": 6800,
+      "docs:<PHONE>": 8517,
+      "occurrences:<PHONE>": 14661,
+      "mojibake_pattern_docs": 1512,
+      "mojibake_pattern_occurrences": 17659,
+      "docs:<IP_ADDRESS>": 92,
+      "occurrences:<IP_ADDRESS>": 248,
+      "docs:<SECRET>": 116,
+      "occurrences:<SECRET>": 154
+    },
+    "train/cosmopedia-v2": {
+      "docs": 202604,
+      "docs:<EMAIL>": 74,
+      "docs:<PHONE>": 80,
+      "occurrences:<PHONE>": 99,
+      "occurrences:<EMAIL>": 161,
+      "docs:<IP_ADDRESS>": 65,
+      "occurrences:<IP_ADDRESS>": 128,
+      "docs:<SECRET>": 10,
+      "occurrences:<SECRET>": 11
+    },
+    "train/stack-edu": {
+      "docs": 62163,
+      "docs:<EMAIL>": 2963,
+      "occurrences:<EMAIL>": 6210,
+      "docs:<IP_ADDRESS>": 826,
+      "occurrences:<IP_ADDRESS>": 1889,
+      "docs:<SECRET>": 672,
+      "occurrences:<SECRET>": 941,
+      "docs:<PHONE>": 101,
+      "occurrences:<PHONE>": 1428,
+      "mojibake_pattern_docs": 10,
+      "mojibake_pattern_occurrences": 39,
+      "docs:<PRIVATE_KEY>": 2,
+      "occurrences:<PRIVATE_KEY>": 2
+    },
+    "train/project-gutenberg": {
+      "docs": 1000,
+      "docs:<EMAIL>": 23,
+      "docs:<PHONE>": 13,
+      "occurrences:<PHONE>": 16,
+      "occurrences:<EMAIL>": 24,
+      "mojibake_pattern_docs": 2,
+      "mojibake_pattern_occurrences": 4
+    },
+    "train/pes2o-v2": {
+      "docs": 7146,
+      "docs:<PHONE>": 65,
+      "occurrences:<PHONE>": 101,
+      "docs:<EMAIL>": 228,
+      "occurrences:<EMAIL>": 323,
+      "docs:<IP_ADDRESS>": 87,
+      "occurrences:<IP_ADDRESS>": 117,
+      "mojibake_pattern_docs": 11,
+      "mojibake_pattern_occurrences": 33
+    },
+    "train/finemath-4plus": {
+      "docs": 85836,
+      "docs:<EMAIL>": 1011,
+      "occurrences:<EMAIL>": 2140,
+      "mojibake_pattern_docs": 1352,
+      "mojibake_pattern_occurrences": 17902,
+      "docs:<PHONE>": 1045,
+      "occurrences:<PHONE>": 3450,
+      "docs:<IP_ADDRESS>": 255,
+      "occurrences:<IP_ADDRESS>": 907,
+      "docs:<SECRET>": 7,
+      "occurrences:<SECRET>": 7
+    },
+    "train/stackexchange": {
+      "docs": 19637,
+      "docs:<IP_ADDRESS>": 213,
+      "occurrences:<IP_ADDRESS>": 465,
+      "docs:<SECRET>": 37,
+      "occurrences:<SECRET>": 55,
+      "docs:<EMAIL>": 40,
+      "occurrences:<EMAIL>": 102,
+      "docs:<PHONE>": 46,
+      "occurrences:<PHONE>": 250,
+      "mojibake_pattern_docs": 8,
+      "mojibake_pattern_occurrences": 27
+    },
+    "train/wikipedia-en": {
+      "docs": 4205,
+      "docs:<IP_ADDRESS>": 3,
+      "occurrences:<IP_ADDRESS>": 4,
+      "docs:<PHONE>": 7,
+      "occurrences:<PHONE>": 17
+    },
+    "train/wikinews-en": {
+      "docs": 2039,
+      "docs:<IP_ADDRESS>": 2,
+      "occurrences:<IP_ADDRESS>": 9,
+      "docs:<PHONE>": 1,
+      "occurrences:<PHONE>": 1
+    },
+    "anneal/stack-edu": {
+      "docs": 46571,
+      "docs:<EMAIL>": 2196,
+      "occurrences:<EMAIL>": 3232,
+      "mojibake_pattern_docs": 8,
+      "mojibake_pattern_occurrences": 21,
+      "docs:<PHONE>": 66,
+      "occurrences:<PHONE>": 141,
+      "docs:<IP_ADDRESS>": 616,
+      "occurrences:<IP_ADDRESS>": 1285,
+      "docs:<SECRET>": 481,
+      "occurrences:<SECRET>": 697,
+      "docs:<PRIVATE_KEY>": 4,
+      "occurrences:<PRIVATE_KEY>": 5
+    },
+    "anneal/fineweb-edu": {
+      "docs": 42204,
+      "docs:<PHONE>": 749,
+      "occurrences:<PHONE>": 1214,
+      "mojibake_pattern_docs": 100,
+      "mojibake_pattern_occurrences": 888,
+      "docs:<EMAIL>": 428,
+      "occurrences:<EMAIL>": 592,
+      "docs:<IP_ADDRESS>": 48,
+      "occurrences:<IP_ADDRESS>": 157,
+      "docs:<SECRET>": 5,
+      "occurrences:<SECRET>": 6
+    },
+    "anneal/wikipedia-en": {
+      "docs": 33984,
+      "docs:<PHONE>": 40,
+      "occurrences:<PHONE>": 76,
+      "docs:<IP_ADDRESS>": 20,
+      "occurrences:<IP_ADDRESS>": 61,
+      "docs:<EMAIL>": 5,
+      "occurrences:<EMAIL>": 5
+    },
+    "anneal/finemath-4plus": {
+      "docs": 37406,
+      "mojibake_pattern_docs": 603,
+      "mojibake_pattern_occurrences": 9837,
+      "docs:<EMAIL>": 403,
+      "occurrences:<EMAIL>": 1439,
+      "docs:<PHONE>": 421,
+      "occurrences:<PHONE>": 1198,
+      "docs:<IP_ADDRESS>": 96,
+      "occurrences:<IP_ADDRESS>": 381,
+      "docs:<SECRET>": 4,
+      "occurrences:<SECRET>": 4
+    }
+  },
+  "examples": {
+    "validation/fineweb-edu/phone": [
+      {
+        "id": "fineweb-edu:294555ab4b0b75fc7d554893a4d100919d40f144c08c71d334f2adeacd8b9bc3",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.725858211517334,
+          "score": 2.71875,
+          "url": "http://www.astronet.ru:8105/db/msg/1214024/eng/"
+        },
+        "context": "ng which is now about 100 meters above the 1980s dome. The rock slab is visible from the Johnson Ridge Observatory on the erupting volcano.\n<PHONE> 2002\n<PHONE> 2006\n<PHONE> 2010\n<PHONE> 2014\n<PHONE> 2018\nNASA Web Site Statements, Warnings, and Disclaimers\nNASA Official: Jay Norris. Spe"
+      },
+      {
+        "id": "fineweb-edu:3645325e249c4528f40adece59e1bd306b886bbe360dc19dd33fd05b9755120f",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9381259679794312,
+          "score": 3.0,
+          "url": "https://www.youngspestcontrol.co.uk/areas-we-cover/greater-manchester/bolton/wasp-nest-removal/"
+        },
+        "context": "Need Help? Call us on <PHONE> or drop us an email for expert pest control advice on how to identify pest infestations and help solve your problem.\nBolton Wasp Nest Remov"
+      },
+      {
+        "id": "fineweb-edu:098eb2be7ba2469fdfcdf5cf60a913a184b6946a47eda22aca1042b7ff527fdc",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.9299995303153992,
+          "score": 3.703125,
+          "url": "http://www.dsaq.org.au/info-and-support-pages/behaviour"
+        },
+        "context": " by Libby Kumin and Jessica Pearsall\nFurther Information and Support\nFor further information and support please contact the team at DSAQ on <PHONE> or at <EMAIL>"
+      }
+    ],
+    "validation/dclm-baseline/phone": [
+      {
+        "id": "dclm-baseline:c3e4e0a5950cd559cdaaae8e5d4bf26a0a9e33979c964535375c749b1f56da9a",
+        "metadata": {
+          "fasttext_score": 0.023127436637878418,
+          "language": "en",
+          "language_score": 0.972597599029541,
+          "url": "http://www.bloomberg.com/bw/stories/2007-09-14/kodak-mistakes-made-on-the-road-to-innovationbusinessweek-business-news-stock-market-and-financial-advice"
+        },
+        "context": "Bloomberg Anywhere Login\n\n\n\n\nFinancial Products\n\nEnterprise Products\n\n\nCustomer Support\n\n  • Americas\n\n    <PHONE>\n\n  • Europe, Middle East, & Africa\n\n    <PHONE>\n\n  • Asia Pacific\n\n    +<PHONE>\n\n\nIndustry Products\n\nMedia Services\n\nFollow Us\n\nCompanies &"
+      },
+      {
+        "id": "dclm-baseline:81a9ba77b5ed7ad55b6fa004f147736317ef683037eb83e48deec86ee7d0e997",
+        "metadata": {
+          "fasttext_score": 0.02056974172592163,
+          "language": "en",
+          "language_score": 0.9163421392440796,
+          "url": "http://klezmershack.com/bands/freilachm/flower/freilachm.flower.html"
+        },
+        "context": "uotone of the band, easily mistakeable for banditos, rather than a band\n\nThe Freilachmakers Klezmer String Band The Flower of Berezin\n\nTel: <PHONE> (USA)\nE-mail Freilachmakers Old-Time String Band\nWeb: www.freilachmakers.com\n\nI was introduced to klezmer, really introduced (as opposed to"
+      },
+      {
+        "id": "dclm-baseline:9648b4d042f4bf95973dfc8ae0931216ad96c3783533a68b9edfb1c998e6dde4",
+        "metadata": {
+          "fasttext_score": 0.15418148040771484,
+          "language": "en",
+          "language_score": 0.984723687171936,
+          "url": "http://kccu.org/post/enron-penn-state-how-cover-ups-happen"
+        },
+        "context": "other, and a bad situation becomes much, much worse.\n\nIf you've been involved in a cover-up, call and tell us your story. Our phone number, <PHONE>. Email us, talk@npr.org. You can also join the conversation on our website. That's at npr.org. Click on TALK OF THE NATION.\n\nLater in the p"
+      }
+    ],
+    "validation/finemath-4plus/mojibake": [
+      {
+        "id": "finemath-4plus:e79e611ee0b2b39b876975a0ed19964f4d7a1f6469cc777ea9f6a5224c149cd3",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.8798230886459351,
+          "score": 4.15625,
+          "url": "https://byjus.com/gate/algorithm-gate-questions/"
+        },
+        "context": "Algorithm GATE Questions\n\nA highly popular method used to prepare for the GATE Exam is to sincerely practise all the previous yearsâ€™ GATE Questions to gain perfection. Candidates can practise, analyse and understand concepts while solving them. It will also help you stre"
+      },
+      {
+        "id": "finemath-4plus:bdae322429041e9784dc89d26b1e3050cbf0b9b3368a0fb19b2bec25df67dd50",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9100005626678467,
+          "score": 4.0625,
+          "url": "https://eduinput.com/is-pi-a-rational-number/"
+        },
+        "context": "xpressible as a finite decimals or a repeating decimal fraction of two integers.\n\n### 2. Proof by Contradiction\n\nWe can assume the opposite â€“ that Ï€ is rational â€“ and arrive at a contradiction. This proves that our initial assumption must be false.\n\n1. If Ï€ were rational, it "
+      }
+    ],
+    "validation/finemath-4plus/phone": [
+      {
+        "id": "finemath-4plus:9c7cfd04971d7cef05b61d463d7675ce1c37619f9b644d0b649860fe63047034",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.8204131722450256,
+          "score": 3.625,
+          "url": "https://metanumbers.com/23752"
+        },
+        "context": "gesimal 2j7c\n36 Base36 ibs\n\nBasic calculations (n = 23752)\n\nMultiplication\n\nn×i\n n×2 47504 71256 95008 118760\n\nDivision\n\nni\n n⁄2 11876 7917.<PHONE>.4\n\nExponentiation\n\nni\n n2 564157504 13399869035008 318273689319510016 7559636668717001900032\n\nNth Root\n\ni√n\n 2√n 154.117 28.7453 12.4144 7."
+      },
+      {
+        "id": "finemath-4plus:d1046631320d2eb2622590b09291af1b64c82736d456ec052822ae8232e9b992",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.905724287033081,
+          "score": 4.5,
+          "url": "https://raisingthebar.nl/tag/variance/"
+        },
+        "context": "ertain probabilities.\n\n### Motivation\n\nTable 1. Income distribution\n\nIncomePercentageP(Income>=c)Chebyshev boundBound/true\n100.02715.055.05\n<PHONE>.5252.595\n<PHONE>.6831.856\n<PHONE>.2631.611\n<PHONE>.011.667\n<PHONE>.8422.089\n<PHONE>.7213.204\n<PHONE>.6316.186\n<PHONE>.56115.583\n<PHONE>.505"
+      },
+      {
+        "id": "finemath-4plus:7d2a07b2fe800e60082fa79193d8d5bbe8295f0165ba96112bbe6015a0416661",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.8334642648696899,
+          "score": 3.953125,
+          "url": "http://magichypercubes.com/Gen_Magic/PseudoRings.html"
+        },
+        "context": " 11 in it's SPT decomposition\n\npseudo magic ring with\nsquares of numbers < 10.000\ncompound SPT rings\n\nno 1: using spts (0,1,3,6)\n31\n7\n1 7 5\n<PHONE>\n(3R922.056)\n1\n7 17 13\n217 527 403\n1\n49\n17 31 25\n<PHONE>\n1\n31 49 41\n527 833 697\nno 2: using spts (0,1,3,6)\nfactors\nspt's\ntriplet\n(3R6.216)\n8"
+      }
+    ],
+    "validation/dclm-baseline/mojibake": [
+      {
+        "id": "dclm-baseline:3e73461469c41af89ce1f0e756047e7772518efc4c3753e6e0a7c91216933920",
+        "metadata": {
+          "fasttext_score": 0.020775198936462402,
+          "language": "en",
+          "language_score": 0.9084084630012512,
+          "url": "https://thepiratebay.org/torrent/4741046/Mihai_Viteazul_(1970)_(Michael_the_Brave)"
+        },
+        "context": "ghout Walachia and became known as the Walachian Vespers. Michael repeatedly routed an Ottoman retaliatory army with the help of Sigismund BÃ¡thory , prince of Transylvania, and mercenaries; Michael's subjects were oppressively taxed to pay for the victory. In 1596 the sultan made "
+      },
+      {
+        "id": "dclm-baseline:1b26c08c8d9fc6840e4e3f673730e7fbff1cd953a813c631e95e473b5476c4ac",
+        "metadata": {
+          "fasttext_score": 0.02463454008102417,
+          "language": "en",
+          "language_score": 0.9571964740753174,
+          "url": "http://www.realclimate.org/index.php/archives/2006/08/followup-to-the-hockeystick-hearings/comment-page-2/"
+        },
+        "context": "eat deal of suffering but they will do whatever it takes to survive. Chinese and Indians have a longer history of survival. Maybe this is naÃ¯ve, but I count on their instincts to cause them, in time, to act in their survival interests. We can only pray they will use means that are"
+      },
+      {
+        "id": "dclm-baseline:2859743867e5f2f4f18d9031fb4530a9ea872ee0a5c0b044a4bf4c79e1e2bc8b",
+        "metadata": {
+          "fasttext_score": 0.5775911808013916,
+          "language": "en",
+          "language_score": 0.9357544183731079,
+          "url": "https://thepiratebay.la/torrent/5070386/the_aristocrats"
+        },
+        "context": "transgressive joke amongst comedians, in which the setup and punchline are almost always the same (or similar). It is the joke's midsection â€” which may be as long as the teller prefers and is often completely improvised â€” that makes or breaks a particular rendition.\n\n\n\nThe joke"
+      }
+    ],
+    "validation/stack-edu/ip_address": [
+      {
+        "id": "stack-edu-markdown:9fe2452421a0a775ba12d012a067df5b48c16a17234c92f1b3a6f738efa6f1a2",
+        "metadata": {
+          "blob_id": "cf96b31aac00bd17f74310c213929d1b91e6555e",
+          "detected_licenses": [
+            "Apache-2.0"
+          ],
+          "int_score": 3,
+          "language": "Markdown",
+          "path": "/docs/DEPLOY.md",
+          "repo_name": "rishi-anand/allspark",
+          "score": 2.578125
+        },
+        "context": "  hostPath: /usr/share/ca-certificates\n  mountPath: /etc/ssl/certs\ncontrollerManagerExtraArgs:\n  configure-cloud-routes: 'false'\n  address: <IP_ADDRESS>\ncontrollerManagerExtraVolumes:\n- name: ca-certs\n  hostPath: /usr/share/ca-certificates\n  mountPath: /etc/ssl/certs\nschedulerExtraArgs:\n  ad"
+      },
+      {
+        "id": "stack-edu-java:183fd5e6a0eed761ce1a27bdbec0d4d355e590a8214da7c34fd5e23d7897a8f4",
+        "metadata": {
+          "blob_id": "614bc658751da1a71cae523961f7c6302d9968c0",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "Java",
+          "path": "/src/main/java/com/github/anilople/javajvm/utils/JvmFieldUtils.java",
+          "repo_name": "codings-dan/javajvm",
+          "score": 3.171875
+        },
+        "context": "atic()) {\n                offset += tempField.getSize();\n            }\n        }\n\n        return offset;\n    }\n\n    /**\n     * jvms8\n     * <IP_ADDRESS> Field Resolution\n     * Page 347\n     * find the JvmField in this JvmClass, or JvmClass's ancestor\n     * @param jvmClass\n     * @param fie"
+      },
+      {
+        "id": "stack-edu-shell:b5825aba558a2c13cd226a7db09bde9fe28a62ec48497ff4d4db5293b65bd8a3",
+        "metadata": {
+          "blob_id": "4398f59c403a63bbf2828dc6d005eacf5315af44",
+          "detected_licenses": [
+            "MIT",
+            "GPL-3.0-only",
+            "Apache-2.0"
+          ],
+          "int_score": 4,
+          "language": "Shell",
+          "path": "/Resources/image-v1/lejos_scripts/startpan",
+          "repo_name": "OpenRoberta/openroberta-lab",
+          "score": 3.953125
+        },
+        "context": "o end $2 >> ${LJBIN}/udhcpd.conf\n  echo opt subnet $3 >> ${LJBIN}/udhcpd.conf\n  echo opt broadcast $4 >> ${LJBIN}/udhcpd.conf\n  if [ $5 != \"<IP_ADDRESS>\" ]; then\n    echo opt router $5 >> ${LJBIN}/udhcpd.conf\n  fi\n  if [ $6 != \"<IP_ADDRESS>\" ]; then\n    echo opt dns $6 >> ${LJBIN}/udhcpd.con"
+      }
+    ],
+    "validation/finemath-4plus/ip_address": [
+      {
+        "id": "finemath-4plus:2b7bb423ce43c82caad3a9ed1d306e0318dc175f7e81be880bfe3b4873a0c6ad",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.36090463399887085,
+          "score": 3.84375,
+          "url": "https://www.jiskha.com/search/index.cgi?query=Critical+Thinking%2FMath&page=82"
+        },
+        "context": "do 60% of 65?\n26. ### math\n\n(-64)^2/6=(-64)^1/3\n\nx=yz\n\n2t-1-3t+4\n29. ### math\n\nwhich is not a value of 4x+6>50\n30. ### Math\n\n10^3x-8=2^5-x\n\n<IP_ADDRESS>=\n32. ### MATH\n\nif 64^3=4^x what is the value of x ?\n\n2 + m < 2\n34. ### math\n\nIs 24 between A) 4 and 5? B) 5 and 6? C) 6 and 7? D) 7 and 8?\n"
+      },
+      {
+        "id": "finemath-4plus:6d69d284c12434f394202a9d78ef1f8e21f45f5e56943fa464cc76f275ed4d7a",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9635955095291138,
+          "score": 3.921875,
+          "url": "https://www.explainxkcd.com/wiki/index.php?title=1029:_Drawing_Stars&oldid=282896"
+        },
+        "context": "the first point by a mile, and our star has failed spectacularly.]\nABORT!\nABORT!\n\n# Discussion\n\nThey are however, incredibly easy to sew[1] <IP_ADDRESS> (talk) (please sign your comments with ~~~~)\n\nThe nice thing about knowing lots of geometric stars is that I could have easily salvaged tha"
+      }
+    ],
+    "validation/fineweb-edu/mojibake": [
+      {
+        "id": "fineweb-edu:c716c5bc2dafa4516f119d6c6f92b9670b78099f75061382aef12c8b4d84af3c",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9468185305595398,
+          "score": 3.25,
+          "url": "http://www.troop212.net/resources/what-is-boy-scouting/"
+        },
+        "context": "frequent checks of blood glucose and validated inthat have of – It is common opinion that in subjects withdiet on the reduction-publication âœPrevenzione and treatment of disfun-Userâthe other hand, Introduction.\nresponsible of the protocols.EFFECTS ON WOMANUserâthe other hand, Int"
+      },
+      {
+        "id": "fineweb-edu:91ee0346eb85020cf7d337f08a3a53b5af955db6514eff905c4d79dcc565f10c",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.8619810938835144,
+          "score": 2.953125,
+          "url": "http://www.yourdictionary.com/leader"
+        },
+        "context": "erman Leiter (“leader, conductor, manager\"), Danish leder (“leader, manager\"), Swedish ledare (“leader, conductor, director\"), Icelandic leiÃ°ari (“leader, conductor\").\nleader - Computer Definition\n(1) A length of unrecorded tape used to thread the tape onto the tape drive.\n(2) A l"
+      },
+      {
+        "id": "fineweb-edu:45003a933a8edbef0838f2f9567e8766beabe2efef42d37cdce9fa35e757c80d",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9757501482963562,
+          "score": 3.46875,
+          "url": "http://gradestack.com/CBSE-Class-10th-Course/Globalisation-and-the/Foreign-Trade-and/15080-3004-4149-study-wtw"
+        },
+        "context": "n trade gave consumers a wider choice of goods beyond what is domestically produced.\nSo, due to foreign trade and the integration of marketsâ€¦\n(i) Goods travel from one market to another.\n(ii) Choice of goods in the markets rises.\n(iii) Prices of similar goods in the two markets ("
+      }
+    ],
+    "validation/fineweb-edu/ip_address": [
+      {
+        "id": "fineweb-edu:8081bbdfb093482ae92906bafa8093892ef18fa51492b89a3c38a5dbccfcc91b",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.8980588912963867,
+          "score": 3.984375,
+          "url": "https://mlr2d.org/overview/gateway"
+        },
+        "context": "m that runs some complex computations and listens on port 8005\n, then any other device in the network can access this\nprogram by addressing <IP_ADDRESS>:8005\nThe data transmission is managed by network protocols\nlike HTTP, Websockets, FTP, SSH\n. The server should unpack the received data\nacc"
+      }
+    ],
+    "validation/dclm-baseline/ip_address": [
+      {
+        "id": "dclm-baseline:6ea11aea9321f8e969b23768ea5eff03e7b02d98b6ba705f460d80958b212307",
+        "metadata": {
+          "fasttext_score": 0.04397803544998169,
+          "language": "en",
+          "language_score": 0.862519383430481,
+          "url": "https://hagyjakminnsdvoch.com/What-is-a-PGP-signature?share=1gx-pq4009-tio0h"
+        },
+        "context": "he private key, appear to be in the following format (appears to be base64_encoded): -----BEGIN PGP PUBLIC KEY BLOCK----- Version: BCPG C# v<IP_ADDRESS> rwd3434f...key..4d44edw4 -----END PGP PUBLIC KEY BLOCK-----. This public key was then used to encrypt some message. I then received this sa"
+      }
+    ],
+    "train/project-gutenberg/phone": [
+      {
+        "id": "project-gutenberg:9e2f8b9aed973e3cc32508b18c51f99c3cea0e952ef493a41f5e3ab9f4b1a99e",
+        "metadata": {
+          "id": "42150-8"
+        },
+        "context": "nd employees are scattered\nthroughout numerous locations.  Its business office is located at 809\nNorth 1500 West, Salt Lake City, UT 84116, <PHONE>.  Email\ncontact links and up to date contact information can be found at the\nFoundation's web site and official page at www.gutenberg.org/c"
+      },
+      {
+        "id": "project-gutenberg:1d1ffdb46f65c641774591855408484751a58516a753c26032518c30fee5aae4",
+        "metadata": {
+          "id": "32140-8"
+        },
+        "context": "page at http://www.pglaf.org. Its 501(c)(3) letter is posted at\nhttp://pglaf.org/fundraising\n809 North 1500 West, Salt Lake City, UT 84116, <PHONE>, email\nbusiness@pglaf.org.  Email contact links and up to date contact\ninformation can be found at the Foundation's web site and official\np"
+      },
+      {
+        "id": "project-gutenberg:91d9508ece006cd19852cf46fcb2a243c48b24f612477910201b4eaf36c523aa",
+        "metadata": {
+          "id": "54872-0"
+        },
+        "context": "and employees are scattered throughout numerous\nlocations. Its business office is located at 809 North 1500 West, Salt\nLake City, UT 84116, <PHONE>. Email contact links and up to\ndate contact information can be found at the Foundation's web site and\nofficial page at www.gutenberg.org/co"
+      }
+    ],
+    "train/fineweb-edu/phone": [
+      {
+        "id": "fineweb-edu:eba5b2a579b6c6746240ac68c3c839aa9270e01da86d78ec0e7ef3738a825877",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9496449828147888,
+          "score": 2.546875,
+          "url": "https://www.neivision.com/blog/how-clean-are-your-contact-lenses.html"
+        },
+        "context": "ust means proper care must be taken to avoid potential bacterial and fungal exposure.\nIf you are overdue for an eye exam, please call us at <PHONE> to schedule an appointment with an experienced NEPA eye doctor today.\nCaring for Contacts\nCaring for contacts is actually quite simple. In "
+      },
+      {
+        "id": "fineweb-edu:402d51dbc78ba5a280671bc88c1fce68cb849364aefae6ef0979286722ecbdc7",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.8227258920669556,
+          "score": 3.203125,
+          "url": "https://studysoup.com/tsg/science/330/anatomy-physiology"
+        },
+        "context": "ive subduction of one oceanic slab beneath another is occurring.\nHaving trouble accessing your account? Let us help you, contact support at <PHONE> or <EMAIL>\nForgot password? Reset it here"
+      },
+      {
+        "id": "fineweb-edu:0176b62c96742de6778508daf23efc5437054510747b2a6e194e2d66c82b2eb4",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.919797956943512,
+          "score": 3.109375,
+          "url": "https://www.surefirecpr.com/signs-that-your-baby-is-choking/"
+        },
+        "context": "receive real-world insights from medical personnel and much more.\nTo find out more about CPR training, please contact SureFire CPR today at <PHONE>."
+      }
+    ],
+    "train/dclm-baseline/phone": [
+      {
+        "id": "dclm-baseline:cf4f160594ac2ce18a0348ef2711fcdef22af0f407b6e041e752d34c37841f87",
+        "metadata": {
+          "fasttext_score": 0.04139149188995361,
+          "language": "en",
+          "language_score": 0.9622534513473511,
+          "url": "http://kellybliss.com/enewsletter/issue.php?file=01"
+        },
+        "context": "yle. These improvements will keep you motivated more effectively than a scale ever could!\n\nTake Care,\nKelly Bliss\nToll Free 877-KellyBliss (<PHONE>)\n\n\nplease add to your e-mail Address Book.\n\nFind Thousands of Resources for\nin a small world in Kelly Bliss'\n\nFor healthy eating, fitness\n&"
+      },
+      {
+        "id": "dclm-baseline:84a6de7734fde1fb350d7bff7fd9cf8869ddd2955de21fe10ee12122043bc832",
+        "metadata": {
+          "fasttext_score": 0.3294948935508728,
+          "language": "en",
+          "language_score": 0.9467870593070984,
+          "url": "http://compunettec.com/faq/"
+        },
+        "context": "es they call us and tell us to just sell the computer to cover the cost.\n\nPearland's #1 Computer Repair Place!call for immediate assistance <PHONE>"
+      },
+      {
+        "id": "dclm-baseline:6861189a0b98e0c3a11bc3a06cb0cf97dc3f513f8b829a61f5a338f35382e529",
+        "metadata": {
+          "fasttext_score": 0.07250511646270752,
+          "language": "en",
+          "language_score": 0.7145333290100098,
+          "url": "http://www.search4stores.com/mall-locator/canada/british-columbia/richmond-1541/aberdeen-centre/mobilicity"
+        },
+        "context": " name:\n\nAberdeen Centre \n\n\n4151 Hazelbridge Way, Richmond, BC V6X 3R8, Canada\n\n\nBritish Columbia \n\n\n\nPhone number to Aberdeen Centre mall \n\n<PHONE>\n\nHours (mall) \n\n\nDriving directions \n\nGPS: 49.190231, -123.134422\n\nLooking for another location of Mobilicity store?\n\nGo to Mobilicity stor"
+      }
+    ],
+    "train/pes2o-v2/phone": [
+      {
+        "id": "pes2o-v2:404c23732311607dbd329546485148d5606e81b7d88ac943a534ad7de53046e2",
+        "metadata": {
+          "id": "214786300",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "ical examination using the WHO criteria [38]. The approval of the Bioethics Committee of the Jagiellonian University (KBET/290/B/2011, KBET/<PHONE>.2015) and the informed consent of the patients were obtained before collection of saliva and evaluation of tissue specimens. The study was "
+      },
+      {
+        "id": "pes2o-v2:537ead34fa1f1474941bf735c71193d80565cb4c85ca0adbb84d7e1c4ae410a9",
+        "metadata": {
+          "id": "254319500",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "d testing (code \"Base\"); 6. International cooperation in the field of aviation science and technology (code \"Monitoring\"). Code \"SPA / SBA\" <PHONE> 4500 Code \"EA\" <PHONE> 3500 Code \"HIAS\" 500 500 500 1500 Code \"Base\" 600 600 800 2000 Code \"Monitoring\" 500 500 500 1500 The development of"
+      },
+      {
+        "id": "pes2o-v2:a0bef9e41a389ea65a22735b8428bb0e63395f74d85978e0d604640a99ada0a9",
+        "metadata": {
+          "id": "55972810",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "ncil (ERC263846KF&EM). yCREI, Universitat Pompeu Fabra, and Barcelona GSE. Address: Ramon Trias Fargas, 25-27, 08005-Barcelona. Telephone: (<PHONE>. E-mail: <EMAIL> z 1765. E-mail: <EMAIL>\n\n\nI. Introduction\nDuring the last three decades, many countries have lifted restrictions on cross-"
+      }
+    ],
+    "train/finemath-4plus/mojibake": [
+      {
+        "id": "finemath-4plus:30b9f336e35a74078bba882f8dc12ce8cf9e3cb3eb59a74d34cf0d3e887ceb8b",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9683281779289246,
+          "score": 3.71875,
+          "url": "http://www.writework.com/essay/history-approximations-pi"
+        },
+        "context": "ere right only to one decimal place.\n\nAlso, the use of pi was found in the bible in two different sections. The first being 1 Kings 7:23: \"\"ÃÂ¦and he made a molten sea, ten cubits from one brim to the other: it was round about\"ÃÂ¦and a line of thirty cubits did compass it round abo"
+      },
+      {
+        "id": "finemath-4plus:5087d28433fd37e8cdfde3dea6eaa4bace27de07f740ec7df02beac740518407",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.8372676372528076,
+          "score": 3.71875,
+          "url": "https://nrich.maths.org/public/topic.php?code=71&cl=2&cldcmpid=13273"
+        },
+        "context": "rcase with 12 steps. He can go down the steps one at a time or two at time. In how many different ways can Liam go down the 12 steps?\n\n### KÃ¶nigsberg\n\n##### Age 11 to 14Challenge Level\n\nCan you cross each of the seven bridges that join the north and south of the river to the two i"
+      },
+      {
+        "id": "finemath-4plus:54bdce6b01a09212a6f96d8fe4dc792301cc8c072ccccad83f665661ddd067ca",
+        "metadata": {
+          "int_score": 5,
+          "language_score": 0.8059011697769165,
+          "score": 4.53125,
+          "url": "https://www.bartleby.com/solution-answer/chapter-14-problem-10re-calculus-mindtap-course-list-11th-edition/9781337275347/finding-the-area-of-a-regionin-exercises-710-use-an-iterated-integral-to-find-the-area-of-the/9537bfdf-a5f0-11e8-9bb5-0ece094302b6"
+        },
+        "context": " y=0 and y=2.\n\nExplanation\n\nGiven: The provided equations are:\n\nx=y2+1, x=0, y=0 and y=2\n\nFormula used: The area of a region is given by\n\nA=âˆ«xlxhâˆ«ylyhdydx\n\nVertex form of parabolaâ€™s equation is given by\n\n(xâˆ’h)=a(yâˆ’k)2\n\nHere (h,k) is the vertex of the parabola\n\nCalculation"
+      }
+    ],
+    "train/dclm-baseline/mojibake": [
+      {
+        "id": "dclm-baseline:3f18d266697e0181180a0f11f21334589bb9996fd70816ad923724b53e083c3c",
+        "metadata": {
+          "fasttext_score": 0.1627424955368042,
+          "language": "en",
+          "language_score": 0.927335798740387,
+          "url": "http://www.pbs.org/wgbh/nova/body/aplysia-memory.html"
+        },
+        "context": " edited by\nMelissa Salpietra\nOriginal footage produced for NOVA scienceNOW by\nSarah Holt.\n\nImage and Stock Footage Credits\n\n(brain outline)\nÂ© Julie Felton/istockphoto\n(head and gears)\nÂ© John Woodcock/istockphoto\n(velvet rope)\nÂ© Atomic Cupcake/istockphoto\nÂ© Timothy Kang, Mount S"
+      },
+      {
+        "id": "dclm-baseline:aa449bbe631826cc4cdf1911142a91d61ce7ef13d326f2a6b7fcb7b7b088adcf",
+        "metadata": {
+          "fasttext_score": 0.0201532244682312,
+          "language": "en",
+          "language_score": 0.9639400243759155,
+          "url": "http://www.thecatsite.com/t/91981/ugh-peeing-problem"
+        },
+        "context": "ay to spray here again. (No one ever wants to do this because is looks so bad to have aluminum or bubble-wrap hanging all over their houses â€“ but, once they give in and try the aluminum or bubble-wrap, they find it works wonders. Try it, youâ€™ll like it!)\n\n3. If you see the cat "
+      },
+      {
+        "id": "dclm-baseline:4043b83c20a1b79bf2e4177675f0fde11d5040e1be2fe6dd409d90a9a1f398fd",
+        "metadata": {
+          "fasttext_score": 0.40288394689559937,
+          "language": "en",
+          "language_score": 0.90504390001297,
+          "url": "http://a-proper-blog.blogspot.com/2010/10/conversations-with-cleverbot.html"
+        },
+        "context": "d you answer butterflies can be mal?\n\nUser: Mal? Les papillons ne peut pas etre maux.\n\nCleverbot: Tu racontes n'importe nawak mon pauvre garÃ§on.\n\nUser: C'est vrai. Je suis desole.\n\nCleverbot: Pourquoi?\n\nUser: Parce que je parle francais comme un imbecile.\n\nCleverbot: Peut parler e"
+      }
+    ],
+    "train/finemath-4plus/phone": [
+      {
+        "id": "finemath-4plus:99143260e3f80173ddb008223cde7ead344ddbfd50ccc6bb0da52397cb58ee05",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.819707453250885,
+          "score": 3.75,
+          "url": "https://metanumbers.com/11828"
+        },
+        "context": "b8\n36 Base36 94k\n\n## Basic calculations (n = 11828)\n\n### Multiplication\n\nn×y\n n×2 23656 35484 47312 59140\n\n### Division\n\nn÷y\n n÷2 5914 3942.<PHONE>.6\n\n### Exponentiation\n\nny\n n2 139901584 1654755935552 19572453205709056 231502976517126714368\n\n### Nth Root\n\ny√n\n 2√n 108.757 22.7844 10.42"
+      },
+      {
+        "id": "finemath-4plus:6f7cbc6b67f26f0c1334dd53c69064be0147bb4c031f724a70daa71f0f7770bc",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.48068827390670776,
+          "score": 3.5,
+          "url": "https://oeis.org/A158005"
+        },
+        "context": "089720946192154791, 1123991502048375026337 (list; graph; refs; listen; history; text; internal format)\n OFFSET 4,2 COMMENTS Same series for <PHONE> <PHONE> <PHONE> 4321 4312. - R. H. Hardin, Mar 15 2009 LINKS Alois P. Heinz, Table of n, a(n) for n = 4..170 Eric Weisstein's World of Math"
+      },
+      {
+        "id": "finemath-4plus:60ddf817f4ad34fdadfd30901f9cabafebd972023b2fdc3f592eaef6abc21f18",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.6529982686042786,
+          "score": 3.734375,
+          "url": "https://www.molympiad.net/2017/08/william-lowell-putnam-mathematical-competition-2013-solutions.html"
+        },
+        "context": "ilbert,2,Hình Học,33,HKUST,7,Hòa Bình,21,Hoài Nhơn,1,Hoàng Bá Minh,1,Hoàng Minh Quân,1,Hodge,1,Hojoo Lee,2,HOMC,5,HongKong,8,HSG 10,110,HSG <PHONE>,1,HSG <PHONE>,1,HSG <PHONE>,1,HSG 10 Bà Rịa Vũng Tàu,2,HSG 10 Bắc Giang,1,HSG 10 Bạc Liêu,2,HSG 10 Bắc Ninh,3,HSG 10 Bình Định,1,HSG 10 Bìn"
+      }
+    ],
+    "train/fineweb-edu/mojibake": [
+      {
+        "id": "fineweb-edu:708ef6cbcc97a1ae2631a8af8a5e1738e3956db584cc55822b3d7e840dc5eb83",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9492267966270447,
+          "score": 2.59375,
+          "url": "http://www.iii.org/insuranceindustryblog/?p=1870"
+        },
+        "context": "d floods, a fierce debate is raging over exactly how to finance what has been described by some as the biggest natural disaster in AustraliaÃ¢â‚¬â„¢s history.\nAccording to reports, some politicians are proposing introducing a flood levy across Australia to help cover the costs of f"
+      },
+      {
+        "id": "fineweb-edu:d9eccd1cc77aa4e293adeefc93977dc5fedb0ef0a56ad063231799326990e0f9",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9545270800590515,
+          "score": 2.578125,
+          "url": "https://www.littlefieldsmiles.com/blog/tag/dental+emergencies.html"
+        },
+        "context": "manner as you do a permanent tooth.\n- The most important thing to do to save a tooth that has been completely knocked out of the mouth is toÃ¢Â€Â¦\n- See a dentist as soon as possible\n- Replant the tooth within 5 minutes\n- Stop the bleeding before re-planting the tooth\n- Rinse the t"
+      },
+      {
+        "id": "fineweb-edu:9d29fc898482defe4754e1057e8b6aa8cbb9094ef3535a65be87694687249b8b",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.8756071329116821,
+          "score": 2.6875,
+          "url": "http://tambisansasining.tripod.com/tambisansasining/id1.html"
+        },
+        "context": "s illegally detained, interrogated\nand tortured on Christmas day last year.\nIn Calabarzon, the delegates will focus on the killings of NestlÃ© Philippines union president Diosdado Fortuna, Alliance\nof Concerned Teachers national council member Napoleon Pomasdoro and Honda Workers U"
+      }
+    ],
+    "train/stack-edu/ip_address": [
+      {
+        "id": "stack-edu-sql:6ac4b1ef82face6f7b9dd67bb4d0212aefe4c96ae504ebed60bb0f33b346fde3",
+        "metadata": {
+          "blob_id": "e96312535303b6e37cebbe26f278b62ecb097040",
+          "detected_licenses": [
+            "LicenseRef-scancode-unknown-license-reference",
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "SQL",
+          "path": "/foodranger.sql",
+          "repo_name": "vandfilbert/foodranger",
+          "score": 3.09375
+        },
+        "context": "-- phpMyAdmin SQL Dump\n-- version 4.7.4\n-- https://www.phpmyadmin.net/\n--\n-- Host: <IP_ADDRESS>\n-- Generation Time: Nov 29, 2019 at 06:23 AM\n-- Server version: 10.1.29-MariaDB\n-- PHP Version: 7.2.0\n\nSET SQL_MODE = \"NO_AUTO_VALUE_ON_ZER"
+      },
+      {
+        "id": "stack-edu-shell:056eda033c179ad3c8eff75e191762f5a3b59e3678d776e72d4b317f0a06616a",
+        "metadata": {
+          "blob_id": "91d9552e9d4a870f448841d8fdaa6b947d5f2925",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 4,
+          "language": "Shell",
+          "path": "/MySQL_upload_all.sh",
+          "repo_name": "VanDerLars/MySQL-Upload-multiple-Dumps",
+          "score": 3.6875
+        },
+        "context": "------------------\n# ----------- CONFIG ------------\n# Set Database Information here\nDB_USER=\"root\"\nDB_PSWD=\"PASSWORD_VERY_SECRET\"\nDB_HOST=\"<IP_ADDRESS>\"\nPATH_TO_BACKUP_FILES=\"mysql_backups/path/to/dumps\"\n# -------------------------------\n# -------------------------------\n\n\n\n# --------------"
+      },
+      {
+        "id": "stack-edu-php:d6d8f06e218080e009a6749839bf819de8eab8c4840587329fabb27c7e1f19fb",
+        "metadata": {
+          "blob_id": "490efe17bccbacf459ad78e314623669fdb1690d",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "PHP",
+          "path": "/backend/app/Http/Controllers/SkorPoint.php",
+          "repo_name": "ihsanfikri12/nilaikelompok",
+          "score": 2.578125
+        },
+        "context": "rPoint extends Controller\n{\n    //show all skor point\n    public function index()\n    {\n        $client = new Client(['base_uri' => 'http://<IP_ADDRESS>:8000/api/skorpoint']);\n        $request = $client->request('GET');\n        // $response = json_decode($request->getBody());\n        // echo"
+      }
+    ],
+    "train/stackexchange/ip_address": [
+      {
+        "id": "stackexchange:f59aae65904d59882b7b53e3b0ab6760dc8100fb672024e4ca636b3de07b7b5f",
+        "metadata": {
+          "language": "en",
+          "question_score": "1",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/9545643"
+        },
+        "context": "tHostName();\n\nBut both return computer name. How should I get the domain name?\nEDIT to clarify more  on this \ni have declared the entry i.e <IP_ADDRESS> myProjectApp in hosts file. \nSo in this scenario i want to form the url like http://myProjectApp/ but if i dont decalre it\nit should return"
+      },
+      {
+        "id": "stackexchange:f47c61645838582e2cb2112caa83f5fb819c7192a3811ffc05fa4f77d1f73260",
+        "metadata": {
+          "language": "en",
+          "question_score": "3",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/9548901"
+        },
+        "context": "      break;\n            case '\\n':\n                ds.send(new DatagramPacket(buffer, pos, InetAddress\n                        .getByName(\"<IP_ADDRESS>\"), 777));\n                pos = 0;\n                break;\n            default:\n                buffer[pos++] = (byte) c;\n            }\n    "
+      },
+      {
+        "id": "stackexchange:258d5ec770fefd1986efdd36c12f2e1f0ad668a65e049815e770403a190ec9c6",
+        "metadata": {
+          "language": "en",
+          "question_score": "6",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/9556978"
+        },
+        "context": "DO Auto-generated catch block\n            e.printStackTrace();\n        }\n    }\n}   \n\nBTW the InetAddress produced ip address comes back as \"<IP_ADDRESS>\" . I could not find a reasonable answer from the javadoc of InetAddress. Can you someone explain this behaviour ?\n\nA: From the Javadoc  (Li"
+      }
+    ],
+    "train/fineweb-edu/ip_address": [
+      {
+        "id": "fineweb-edu:56fea29beb7bd95c76219c61838043a7a3db835a24e081979aae250435fa6058",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.9232619404792786,
+          "score": 3.65625,
+          "url": "https://www.tonybates.ca/2015/01/20/seeking-the-unique-pedagogical-characteristics-of-social-media/"
+        },
+        "context": "er forms of computing. We shall see that the main difference is in the extent of control over learning that social media offer to learners.\n<IP_ADDRESS> What are social media?\nAround 2005, a new range of web tools began to find their way into general use, and increasingly into educational us"
+      },
+      {
+        "id": "fineweb-edu:e5cd20c6c42229455f41be0adf10678d0365ef33ffea62b925f356cee78f154f",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.8301532864570618,
+          "score": 2.6875,
+          "url": "http://www.itcertnotes.com/2011/11/local-unicast-addresses.html"
+        },
+        "context": "ed with an IPv4-compatible address use the complete address as its IPv6 address, and use the embedded IPv4 address as its IPv4 address.\nEx: <IP_ADDRESS> in IPv4 = 0:0:0:0:0:0:<IP_ADDRESS>/96 = ::<IP_ADDRESS>/96 = <IP_ADDRESS>/96 in IPv6.\n6to4 tunneling using embedded IPv4 addresses called un"
+      },
+      {
+        "id": "fineweb-edu:89c905f73995cfdccef65a8603a562fb06631d7616d6128a62b437b08cb63fc8",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9256694912910461,
+          "score": 3.25,
+          "url": "https://en.wikipedia.org/wiki/Paging_%28telecommunications%29"
+        },
+        "context": "PA 1221: Standard for the Installation, Maintenance, and Use of Emergency Services Communications Systems, 2002 edition, at 1221-23 section <IP_ADDRESS>\n- \"Old technology: NHS uses 10% of world's pagers at annual cost of £6.6m\". The Guardian. London. 9 September 2017.\n- \"NHS still reliant on"
+      }
+    ],
+    "train/finemath-4plus/ip_address": [
+      {
+        "id": "finemath-4plus:265aaaa4ac5749d800e36dc59a7578b252233906345c525599868ef8bc7fa791",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9146678447723389,
+          "score": 3.640625,
+          "url": "https://villavu.com/forum/showthread.php?t=105943&s=816237f895c1605e2b1ed9cc7a16b07f&p=1393984"
+        },
+        "context": "ays for memorizing something. Try practice problems or just writing out all the identities.\n\n3. Community Clown\nJoin Date\nMar 2012\nLocation\n<IP_ADDRESS>\nPosts\n1,199\nMentioned\n0 Post(s)\nQuoted\n26 Post(s)\nPractice problems, and realizing that they can almost all be derived from sin^2(theta)+co"
+      },
+      {
+        "id": "finemath-4plus:1277d929f9b966fc9abd2b246764f1c7db337a3ba81a92cba1e591e7dd718477",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.7876195907592773,
+          "score": 3.546875,
+          "url": "https://number.academy/1050202"
+        },
+        "context": "nix timeUnix time 1050202 is equal to Tuesday Jan. 13, 1970, 3:43:22 a.m. GMT\nIPv4, IPv6Number 1050202 internet address in dotted format v4 <IP_ADDRESS>, v6 <IP_ADDRESS>\n1050202 Decimal = 100000000011001011010 Binary\n1050202 Decimal = 1222100121101 Ternary\n1050202 Decimal = 4003132 Octal\n105"
+      },
+      {
+        "id": "finemath-4plus:8f9e4998484a6d0085d1e4e4a88b7e6ce9e76a40d5f7decedf929e0897a3bbb1",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.6383777856826782,
+          "score": 3.75,
+          "url": "https://forum.freecodecamp.org/t/learn-advanced-array-methods-by-building-a-statistics-calculator-step-49/708219"
+        },
+        "context": "ge\").textContent = range;\n}\n``````\n\nUser Agent is: `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<IP_ADDRESS> Safari/537.36`"
+      }
+    ],
+    "train/cosmopedia-v2/phone": [
+      {
+        "id": "cosmopedia-v2:fe2506d257081561cc03f80634cce1b621c5d98d2413d4f0d3a718f60a98dc6a",
+        "metadata": {
+          "audience": "middle_school_students",
+          "format": "textbook"
+        },
+        "context": "trating those skills\nReferences available upon request\n\n**Example:**\nJamie Smith\nAddress: 123 Maple St., Springfield IL 62704\nPhone Number: <PHONE>\nEmail Address: <EMAIL>\nEducation: Lincoln Middle School, graduating class of 2025\nSkills: • Leadership\n• Communication\n• Teamwork\n• Creativ"
+      },
+      {
+        "id": "cosmopedia-v2:053d6e3bc88e7b38b249c34aaa15b06971286898a8f4d863cf254b076b694839",
+        "metadata": {
+          "audience": "middle_school_students",
+          "format": "textbook_unconditionned_topic"
+        },
+        "context": "d inconsistent stories. If something doesn't seem right, report it to local authorities or call the National Human Trafficking Hotline at 1-<PHONE>.\n2. Raise Awareness: Share information about human trafficking with friends, family, teachers, and neighbors. Host events or create project"
+      },
+      {
+        "id": "cosmopedia-v2:09b0723b8f0eb83d2eeefd97d7379f60c7957df6f9f3da9a761f40f0a728687d",
+        "metadata": {
+          "audience": "middle_school_students",
+          "format": "textbook"
+        },
+        "context": " has been exposed to a poison, take immediate action:\n\n1. Stay calm and call your local poison control center right away. In the US, dial 1-<PHONE>. Experts are available 24/7 to provide advice based on the type of poison involved and the individual's age and weight.\n2. Have important i"
+      }
+    ],
+    "train/cosmopedia-v2/ip_address": [
+      {
+        "id": "cosmopedia-v2:a68d2d2f1aed3916fd58daecde9830691050521d79fdb93f34e7637b9d7a3b95",
+        "metadata": {
+          "audience": "college_students",
+          "format": "textbook_narrative"
+        },
+        "context": " multiple devices within the network.\n\nExample Configuration Template:\n\n```yaml\nhostname: Router_A\ninterface GigabitEthernet0/0\n ip address <IP_ADDRESS> <IP_ADDRESS>\n no shutdown\n!\nrouter ospf\n router-id <IP_ADDRESS>\n passive-interface default\n no passive-interface GigabitEthernet0/0\n networ"
+      },
+      {
+        "id": "cosmopedia-v2:ee098a46b277fb4909320fd9131191ff892c2f37c3b71710169ef0da506685eb",
+        "metadata": {
+          "audience": "requires_details",
+          "format": "wikihow"
+        },
+        "context": "as the IP address.\n* Memorize or write down the IP address, which typically starts with \"192.168.\" followed by more numbers and dots (e.g., <IP_ADDRESS>).\n* If you're having trouble finding the IP address, refer to the router's user manual or contact the manufacturer for assistance.\n\n**Cogni"
+      },
+      {
+        "id": "cosmopedia-v2:c70e7ccd165cfb91959402df3da4d6826cab45b3ec6b17632ee34984bebbb2fc",
+        "metadata": {
+          "audience": "general",
+          "format": "wikihow"
+        },
+        "context": " 2: Access the Router Configuration Page\nOpen a web browser and enter your router's IP address in the URL bar. Common IP addresses include `<IP_ADDRESS>`, `<IP_ADDRESS>`, or `<IP_ADDRESS>`. Press Enter. You'll be prompted to log in using your router's username and password.\n\nStep 3: Navigate"
+      }
+    ],
+    "train/dclm-baseline/ip_address": [
+      {
+        "id": "dclm-baseline:11e6f8d7cce92667f4ca4e2f68208f501ae25dc8d0f1602d89494ed03045d6f9",
+        "metadata": {
+          "fasttext_score": 0.4769477844238281,
+          "language": "en",
+          "language_score": 0.8336001038551331,
+          "url": "http://superuser.com/questions/638024/use-ipv6-temporary-address-only-with-remote-peers"
+        },
+        "context": "website I want to visit, nosey.example.com. Here are the addresses assigned on fuzzy:\n\nneirbowj@fuzzy:~$ ip -6 addr show dev eth0\n    inet6 <IP_ADDRESS>/64 scope global temporary dynamic \n       valid_lft 599342sec preferred_lft 80342sec\n    inet6 <IP_ADDRESS>/64 scope global dynamic \n      "
+      },
+      {
+        "id": "dclm-baseline:82e27011a2a1dbff6379aaac23b4afdfb880347ca40174725a6b80b9ab81ed68",
+        "metadata": {
+          "fasttext_score": 0.0560072660446167,
+          "language": "en",
+          "language_score": 0.8934944272041321,
+          "url": "http://www.gamefront.com/files/listing/pub2/Distant_Worlds_Legends/Official_Patches/v17016"
+        },
+        "context": "Distant Worlds Legends\n\n\n\n\nDistant Worlds - Legends v<IP_ADDRESS> Patch\n\nDistantWorlds-Legends-Update-v17016.zip | 12.41 MB\n\n\n\nFixed bug where abandoned ships would sometimes have multiple different\nreacto"
+      },
+      {
+        "id": "dclm-baseline:d7ab7d569880bd033de798e9cc538c6583af86de3371644d9dabf2f41994d6e2",
+        "metadata": {
+          "fasttext_score": 0.04423165321350098,
+          "language": "en",
+          "language_score": 0.8442070484161377,
+          "url": "http://pfam.xfam.org/family/Tropomyosin_1?tab=alignBlock"
+        },
+        "context": "H 3T3 fibroblasts: evidence for distinct microfilament populations\". Cell motil Cytoskeleton. 47 (3): 189–208. doi:10.1002/1097-0169(200011)<IP_ADDRESS>ID-CM33.0.CO;2-C. PMID 11056521. \n  18. ^ a b c d Lin, JJ; Hegmann, TE; Lin, JL (1988). \"Differential localization of tropomyosin isoforms i"
+      }
+    ],
+    "train/stack-edu/phone": [
+      {
+        "id": "stack-edu-markdown:2b1475fda43c7316e17176e4e51840017fd4f72ac7f971d17e2c1bf3fc864342",
+        "metadata": {
+          "blob_id": "4a6321894171307fe58351d6100c1e88c5452e38",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "Markdown",
+          "path": "/content/pages/what-jobs-interest-veterans-part-3.mdown",
+          "repo_name": "recruitmilitary/nesta",
+          "score": 2.71875
+        },
+        "context": "ke Francomb is Senior Vice President, Strategic Accounts, at RecruitMilitary and a former Captain in the United States Army. Contact him at <PHONE> or <a href=\"mailto:&#x6D;&#x69;&#x6B;&#x65;&#x40;&#x72;&#x65;&#x63;&#x72;&#x75;&#x69;&#x74;&#x6D;&#x69;&#x6C;&#x69;&#x74;&#x61;&#x72;&#x79;"
+      },
+      {
+        "id": "stack-edu-sql:ad53dec7ab112cf6883c264c0de53ed5f7958cac3b9402b1d7c8c7203458a727",
+        "metadata": {
+          "blob_id": "2122c6c365aca87d8ceb51f01fb2472c53bcb7d4",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "SQL",
+          "path": "/bd/intelcost_bienes.sql",
+          "repo_name": "oscarmmi/Suplos",
+          "score": 3.140625
+        },
+        "context": "`Direccion`, `good_id`, `Precio`, `Telefono`, `Tipo`, `user_id`) VALUES\n(40, 'Los Angeles', '94526-134', '347-866 Laoreet Road', 4, 16048, '<PHONE>', 'Casa de Campo', NULL),\n(42, 'Orlando', '210020', '672-9576 Consectetuer Road', 6, 64370, '<PHONE>', 'Casa de Campo', NULL),\n(43, 'Orland"
+      },
+      {
+        "id": "stack-edu-java:19d227b7895784d3f11f9317b72964bb2b9c8baf329b91b666a6bcfd047511d0",
+        "metadata": {
+          "blob_id": "15784f3e74e047a35f6519ac3b563b50ebab171f",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 2,
+          "language": "Java",
+          "path": "/app/src/main/java/com/dqserv/dqpos/Orders.java",
+          "repo_name": "talentegra/dqpos",
+          "score": 1.640625
+        },
+        "context": "Line4 = \"Radha Nagar, Chrompet\";\n    public String addressLine5 = \"Chennai, India - 600 040\";\n    public String phonenumbers = \"Contact No: <PHONE>\";\n    public String GSTNumber = \"GST No: 123456789012345\";\n\n\n    @Override\n    protected void onSaveInstanceState(Bundle outState) {\n      "
+      }
+    ],
+    "train/pes2o-v2/ip_address": [
+      {
+        "id": "pes2o-v2:702dac52f9ce0d8d3859b4b4d74ed7d6ed0d24fe03c13333f70cda9e44fc78ed",
+        "metadata": {
+          "id": "246653610",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "phy were sent for a DEXA scan to begin treatment. BMD of postmenopausal females was measured using a HOLOGIC-HORIZON-A (QDR-series) version <IP_ADDRESS>, Dual-Energy X-ray Absorptiometry (DXA) system at the Pakistan Institute of Nuclear Medicine (PINUM) Hospital, Faisalabad, Pakistan. DEXA e"
+      },
+      {
+        "id": "pes2o-v2:df691bb1d2676cf357407d08b8a6544e3de7b76f2e035ce9ff9d831feb0dafdc",
+        "metadata": {
+          "id": "253601410",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": " degrees of (a1 ? 2) or (a1 ? 3) branched glucosyl units. The GS enzyme that synthesizes dextran is named accordingly as dextransucrase (EC <IP_ADDRESS>).\nGSs are exclusively found in LAB, such as Leuconostoc, Streptococcus, Lactobacillus and Weissella [15]. GSs are extracellular enzymes and"
+      },
+      {
+        "id": "pes2o-v2:f0007dbbaa0afaa6ae175ec82643b49384059acd0af76dc22f8b0a7ca38cbbed",
+        "metadata": {
+          "id": "44740210",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "sulfate (SO 4 2-, S +VI ) as primary source for the biosynthesis of sulfur-containing amino acids and cofactors (1).\nPAPS reductase (PR, EC <IP_ADDRESS>) is composed of two identical subunits of 28 kDa. It is devoid of chromophores and contains a single cysteine per subunit in a highly conse"
+      }
+    ],
+    "train/stackexchange/phone": [
+      {
+        "id": "stackexchange:7ab8905ae6ea63bc205d5e7890748208f102c1d607608de65b570d17c98877d6",
+        "metadata": {
+          "language": "en",
+          "question_score": "10",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/5476898"
+        },
+        "context": "t's converted into original form so here 2's complement of -1 will stored in memory  let say integer take 2 byte so 2's complement of -1 is <PHONE> 1111\nAfter perform a>>1 It will change <PHONE> 1111 now As we know that when data is read from memory it's again converted to 0 complement "
+      },
+      {
+        "id": "stackexchange:ea4fec6d14702c7e51dfbde10163f9eba4131d0930eab5d630c0d35bead19bb4",
+        "metadata": {
+          "language": "en",
+          "question_score": "1",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/42939992"
+        },
+        "context": "ases total amount to $797.26.\n\n       If you have any questions or like to discuss a payment plan, please do \n   not hesitate our office at <PHONE>.\n\n\nA: To parse values from each line you can use split().\nString str = \"FirstNameFXO|LastFXO|2510 Main Street|Suite 101D|City100|GA|72249|$"
+      },
+      {
+        "id": "stackexchange:3ce5bf9629f98803439b808f7b49fa4cba98d07508b51d56d1e7020301a9b4c3",
+        "metadata": {
+          "language": "en",
+          "question_score": "3",
+          "timestamp": "2023-03-29",
+          "url": "https://electronics.stackexchange.com/questions/475872"
+        },
+        "context": " two's complement? \n\nI.e. I want to know what minus 0xA451 is so i do (0xFFFF - 0xA451) + 0x0001 = 0x5baf.\nElse, i could have done 0xA451 = <PHONE> 0001, flip them bits and add one:   \n<PHONE> 1110 +\n<PHONE> 0001 =\n<PHONE> 0000, which is indeed 0x5baf.\nI would appreciate somebody confir"
+      }
+    ],
+    "train/wikinews-en/ip_address": [
+      {
+        "id": "wikinews-en:0486ea4c8bc25e23ae89682c870cdbbf06786ae1016f01d961fd2898eea37659",
+        "metadata": {
+          "url": "http://en.wikinews.org/?curid=106428",
+          "wiki_page_id": "106428",
+          "wiki_revision_id": "4411600"
+        },
+        "context": " carried out using an SQL injection.\n\nAccording to SecurityFocus, this most recent series of attacks stems from a vulnerability in versions <IP_ADDRESS> and <IP_ADDRESS> of Flash Player. It allows attackers to load any code they wish onto a computer running these versions of Flash.\n\nAs the v"
+      },
+      {
+        "id": "wikinews-en:4603c4830ef805f86deb8a44bed5c02c8b959aae0420fa8fc9a528172467c21f",
+        "metadata": {
+          "url": "http://en.wikinews.org/?curid=125837",
+          "wiki_page_id": "125837",
+          "wiki_revision_id": "3291868"
+        },
+        "context": "iduals continued to make vandal-like edits to the encyclopedia.\n\nIn one instance, Wikinews found that someone with one of the IP addresses, <IP_ADDRESS>, began to edit the Wikipedia article for Ohio's 7th congressional district. The individual began to edit on March 18, 2009 at 23:32 UTC. He"
+      }
+    ],
+    "train/project-gutenberg/mojibake": [
+      {
+        "id": "project-gutenberg:23a67dd7f81244b784de4d0574d4051df5cf4d019cdaf37b64f7a760e8825e0d",
+        "metadata": {
+          "id": "59392-0"
+        },
+        "context": "een Morez and Les Rousses, 1882\t53\nLake of Geneva and Dent d'Oches under the Smoke-cloud\t57\nThe Gorge of Monnetier and Buttresses of the SalÃ¨ve, 1882\t61\nMont Blanc clearing; Sallenches, Sept. 1882\t67\nThe Head of the Lake of Annecy\t71\nThe Mont Cenis Tunnel in Snow, Nov. 11, 1882\t75"
+      },
+      {
+        "id": "project-gutenberg:b0588d5ffc3f55f21a2c124b81647e79f85d5eb8dfefd6735b356cbced75a1b2",
+        "metadata": {
+          "id": "50882-0"
+        },
+        "context": "﻿The Project Gutenberg EBook of Introduction to the Study of\nPalÃ¦ontological Botany, by John Hutton Balfour Introduction to the Study of PalÃ¦ontological Botany\n\nAuthor: John Hutton Balfour\n\nRelease Date: "
+      }
+    ],
+    "train/wikipedia-en/ip_address": [
+      {
+        "id": "wikipedia-en:0eba09a5e79185c5a3e6a9c1013ce6bf205f43efe8e5b9ccb39a55e8b383d917",
+        "metadata": {
+          "id": "6852935",
+          "title": "IPv4 address exhaustion",
+          "url": "https://en.wikipedia.org/wiki/IPv4%20address%20exhaustion"
+        },
+        "context": "\nReferences\n\nExternal links\nOfficial current state of  allocations, as maintained by IANA\nICANN recovers Large Block of Internet Addresses (<IP_ADDRESS>/8) 2008-02-10\nGlobal Policy Proposal for Remaining IPv4 Address Space – Background Report 2008-09-08\nRIR IPv4 status: APNIC RIPE\nIPv6 vs. c"
+      },
+      {
+        "id": "wikipedia-en:0a397ca704a7cfeb029b06e8dcd4a3695f8fe6c64acfd7e4c9df72f0102907a8",
+        "metadata": {
+          "id": "6898399",
+          "title": "Svādhyāya",
+          "url": "https://en.wikipedia.org/wiki/Sv%C4%81dhy%C4%81ya"
+        },
+        "context": "tha Dharmasastra verses 27.1 through 27.7 states that Svadhyaya helps an individual understand and overcome his past. Apastamba Dharmasutra <IP_ADDRESS> states Svadhyaya is a form of Tapas. This view is shared by Baudhayana Dharmasastra in verses 4.1.29 to 4.1.30, which adds that ‘‘svadhyaya"
+      },
+      {
+        "id": "wikipedia-en:508ec8d54e78aee7513e800840bbd3ef07b0908f895411509651efdb89ef0e69",
+        "metadata": {
+          "id": "7514465",
+          "title": "Phytotoxin",
+          "url": "https://en.wikipedia.org/wiki/Phytotoxin"
+        },
+        "context": "eudomonas syringae pv. syringae CFBP 3388. Phaseolotoxin is a reversible inhibitor of the enzyme ornithine carbamoyltransferase (OCTase; EC <IP_ADDRESS>), which catalyzes the formation of citrulline from ornithine and carbamoylphosphate in the arginine biosynthetic pathway. Phaseolotoxin is "
+      }
+    ],
+    "train/pes2o-v2/mojibake": [
+      {
+        "id": "pes2o-v2:eaec2d3d74f0fd23cd3698ead4de6b3cf2e8382e622fe76bcabef6e7684c8778",
+        "metadata": {
+          "id": "207368550",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "25, z = 2.63, p < 0.01. Statistical significance of all β coefficients was checked with a Wald z-test; p-values are marked with asterisks ( ÃÃ p < 0.001, Ã p < 0.05). Notice that both CPD and microsaccade rate predict the log odds of performing only the Easy tasks in comparison to "
+      },
+      {
+        "id": "pes2o-v2:1f1fb017760cb365ad34d7613933641b3c5698de59ded16865458fb354ff521f",
+        "metadata": {
+          "id": "41904810",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "rmine treatment related differences in fibrosis medians the Kruskal-Wallis test was used.\nSignificance is defined as p<0.05 ( Ã ), p<0.01 ( ÃÃ ), and p<0.001 ( ÃÃÃ ). The degree of correlation between SGN number or diameter and EABR threshold or between SGN number and fibrosis was "
+      },
+      {
+        "id": "pes2o-v2:59169f47df3c720deb50506baf692cc105c4342ec6813fc4dd2cab21d9041baa",
+        "metadata": {
+          "id": "15352110",
+          "source": "s2orc/train",
+          "version": "v2"
+        },
+        "context": "d significant at p-values less than 0.05. Data are presented with median values with statistical significant differences indicated with Ã , ÃÃ or ÃÃÃ for p-values less than 0.05, 0.01 or 0.001, respectively. Univariate correlation analyses were performed using Spearman correlation "
+      }
+    ],
+    "train/wikipedia-en/phone": [
+      {
+        "id": "wikipedia-en:b818fe644004041d0e5acde4827418a1d1e12db44692a7fb58ec2b4b8230fa1c",
+        "metadata": {
+          "id": "6808893",
+          "title": "Agriculture in India",
+          "url": "https://en.wikipedia.org/wiki/Agriculture%20in%20India"
+        },
+        "context": "riculture finance in India: a historical perspective\", Agricultural Finance Review, Vol. 78 No. 3, pp. 376–392. https://doi.org/10.1108/AFR-<PHONE>\n Brink, Lars. \"Support to Agriculture in India in 1995-2013 and the Rules of the WTO.\" International Agricultural Trade Research Consortium"
+      },
+      {
+        "id": "wikipedia-en:1806804eb29b6b18fc92896666e925996b7d7413bf90e4b6eca26b766b9b9742",
+        "metadata": {
+          "id": "7034183",
+          "title": "Forty Mile Point Light",
+          "url": "https://en.wikipedia.org/wiki/Forty%20Mile%20Point%20Light"
+        },
+        "context": " Tour hours are Tuesday to Sunday 10:00 a.m. to 4:00 p.m.  More information may be obtained from the Forty Mile Point Lighthouse Society at <PHONE>. or https://fortymilepointlighthouse.org\n\nImportantly, the many structures that were part of the installation remain: lighthouse; Lighthous"
+      },
+      {
+        "id": "wikipedia-en:3f1d6262cab6ceea6782ac533d551b0968922db04ca2596b9bc3eecc75557899",
+        "metadata": {
+          "id": "7835340",
+          "title": "Lake effect snow warning",
+          "url": "https://en.wikipedia.org/wiki/Lake%20effect%20snow%20warning"
+        },
+        "context": "v/os/notification/\npns15lake_effect_snowaaa.htm\nTo view the experimental polygons please see:\nhttp://www.weather.gov/buf/lespolygon\nCOORD...<PHONE> <PHONE> 4391 7615 \n        <PHONE> <PHONE> <PHONE> 7531 \n        4373 7513 \nTIME Y19M12D18T1400Z-Y19M12D18T2000Z\nCOORD...<PHONE> <PHONE> 43"
+      }
+    ],
+    "train/stack-edu/mojibake": [
+      {
+        "id": "stack-edu-python:05a149456bf1b1dc80b7d69525007c436a56f32248089c7f45c92d7e836f0ae1",
+        "metadata": {
+          "blob_id": "e358e11e49e07d45d79a411a37c0fc04398f3f8b",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "Python",
+          "path": "/etl/etl_register.py",
+          "repo_name": "jie8357IOII/airflow-dynamic-etl",
+          "score": 2.796875
+        },
+        "context": "n\n    {{ ds }}    the execution date as YYYY-MM-DD\n    {{ ds_nodash }}    the execution date as YYYYMMDD\n    {{ yesterday_ds }}    yesterdayâ€™s date as YYYY-MM-DD\n    {{ yesterday_ds_nodash }}    yesterdayâ€™s date as YYYYMMDD\n    {{ tomorrow_ds }}    tomorrowâ€™s date as YYYY-MM-"
+      },
+      {
+        "id": "stack-edu-java:74cb99169c37b37cdd40a7c54e1842a3da77d0f01d28948276819f593ba007c3",
+        "metadata": {
+          "blob_id": "6014c8db59a137771d359e6e654fef89839e7015",
+          "detected_licenses": [
+            "Apache-2.0"
+          ],
+          "int_score": 2,
+          "language": "Java",
+          "path": "/apks/comparison_androart/GROUPE SOCIETE GENERALE SA/source/com/google/zxing/maxicode/decoder/DecodedBitStreamParser.java",
+          "repo_name": "iantal/AndroidPermissions",
+          "score": 2.203125
+        },
+        "context": "RSTUVWXYZ￺\\034\\035\\036￻ ￼\\\"#$%&'()*+,-./0123456789:￱￲￳￴￸\", \"`abcdefghijklmnopqrstuvwxyz￺\\034\\035\\036￻{￼}~;<=>?[\\\\]^_ ,./:@!|￼￵￶￼￰￲￳￴￷\", \"ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚ￺\\034\\035\\036ÛÜÝÞßª¬±²³µ¹º¼½¾￷ ￹￳￴￸\", \"àáâãäåæçèéêëìíîïðñòóôõö÷øùú￺\\034\\035\\036￻ûüýþÿ¡¨«¯°´·¸»¿￷ ￲￹￴￸\", \"\\000\\001\\002\\"
+      },
+      {
+        "id": "stack-edu-java:089a258ea92f1a073c625632e9c92c33f106af5a97ede63eb25823c8d286af2c",
+        "metadata": {
+          "blob_id": "e864309c0adf1e3cf34fce95c901c303de07fa3d",
+          "detected_licenses": [
+            "Apache-2.0"
+          ],
+          "int_score": 2,
+          "language": "Java",
+          "path": "/metaq-server/src/main/java/com/taobao/metamorphosis/server/network/QuitProcessor.java",
+          "repo_name": "abscasey/metaq",
+          "score": 2.15625
+        },
+        "context": "equestProcessor;\nimport com.taobao.metamorphosis.network.QuitCommand;\nimport com.taobao.metamorphosis.server.CommandProcessor;\n\n\n/**\n * ÍË³öÃüÁî´¦ÀíÆ÷\n * \n * @author boyan\n * @Date 2011-4-22\n * \n */\npublic class QuitProcessor implements RequestProcessor<QuitCommand> {\n    private f"
+      }
+    ],
+    "train/stackexchange/mojibake": [
+      {
+        "id": "stackexchange:915b981cabf79404e3e57b3b5193611fba76e32b2e04b5e0ad27bba46356299d",
+        "metadata": {
+          "language": "en",
+          "question_score": "4",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/32564046"
+        },
+        "context": "ive it a name. once uploaded and moved to the desired destination, files that have names like:\nwéîrd nàmès\n\nwill be saved with names like:\nwÃ©Ã®r nÃ mÃ¨s\n\nI tried iconv and mb_convert_encoding but I couldn't find out which character encoding to use.\nI don't want to detect the chara"
+      },
+      {
+        "id": "stackexchange:ea81d6ccffc07c4e8ab4609c0f277513405480c513bc80e4903f970c635fd839",
+        "metadata": {
+          "language": "en",
+          "question_score": "2",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/40634205"
+        },
+        "context": "a from a csv file. However, I cannot handle special characters such as £. \nFor example, My Base Cost (K£) is being read as My Base Cost (KÃ‚Â£).\nWhat can I do to correct this?\npublic void parseCSVFile(String filename){\n\n     try {\n            br = new BufferedReader(new FileReader("
+      },
+      {
+        "id": "stackexchange:369f9be9144f84e1ff359869c70b33f178115237c16b2849e895028cda7a1e40",
+        "metadata": {
+          "language": "en",
+          "question_score": "3",
+          "timestamp": "2023-03-29",
+          "url": "https://stackoverflow.com/questions/67335977"
+        },
+        "context": "cular character combinations because an excerpt from Unicode database UnicodeData.Txt using simple regex \"Latin.*Letter.*with tilde$\" gives ÃÑÕãñõĨĩŨũṼṽẼẽỸỹ (no Latin letters Open O, Open E or Alpha). So you need to iterate through both compared strings separately as follows (omitt"
+      }
+    ],
+    "train/wikinews-en/phone": [
+      {
+        "id": "wikinews-en:977d2792a51547ab78027c73c303bdd9f14ee4fbff0b6cfcc4123ad8822d34a0",
+        "metadata": {
+          "url": "http://en.wikinews.org/?curid=75802",
+          "wiki_page_id": "75802",
+          "wiki_revision_id": "472164"
+        },
+        "context": "genus was not provided.\n\nTo obtain more information on the recall, consumers are advised to call Health Canada’s public enquiries line at 1-<PHONE>."
+      }
+    ],
+    "anneal/finemath-4plus/mojibake": [
+      {
+        "id": "finemath-4plus:40e1c3ec38ca5d6e771725edfde30601de4c4c68fef95183c32fa477919227c2",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.88062983751297,
+          "score": 3.734375,
+          "url": "http://www.nottingham.ac.uk/xpert/scoreresults.php?keywords=Power%20and%20international%20or&start=8600&end=8620"
+        },
+        "context": ": No creator set\n\nConverting Mixed Numbers to Improper Fractions\nThis video is from The Math Party National Standards Program and features aÂ rap songÂ to help students remember how to convert mixed numbers to improper fractions.\nAuthor(s): No creator set\n\nWriting Mixed Numbers as "
+      },
+      {
+        "id": "finemath-4plus:5582c6203641550a1496874a86a7d9737569e1c5300f8ac054af7798513e39c7",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9364957213401794,
+          "score": 4.5,
+          "url": "https://math-from-scratch.com/units-of-measurement"
+        },
+        "context": "r own unit of measurement.\n\nThat is why the international system of units SI was created. SI is an abbreviation of the French phrase Le SystÃ¨me International dâ€™UnitÃ©s, SI (which in English means the International System of Units SI).\n\nThe SI lists the most popular physical quan"
+      },
+      {
+        "id": "finemath-4plus:4ae897648d6c8581f1cbb71d26f0a0b5eed64a5ee48e88529d7bd03be3812c39",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9779161214828491,
+          "score": 3.75,
+          "url": "http://mytestbook.com/PrintableWorksheets/Worksheet_Grade2_Math_AdditionSubtraction_1041.aspx"
+        },
+        "context": "less and the rest were with seed. How many grapes he picked had seed? A. 25 B. 30 C. 26 D. 35\n Question 6 The temperature on Saturday was 60Â°F and on Monday, it was 32Â°F. How much the temperature dropped between Saturday and Monday? A. 18Â°F B. 30Â°F C. 28Â°F D. 29Â°F\n Question 7"
+      }
+    ],
+    "anneal/fineweb-edu/phone": [
+      {
+        "id": "fineweb-edu:cfaddf19aaeaf596b7a93e9bf7f68911351b4c72b18c1a82e9261ea7cc863718",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.9500389099121094,
+          "score": 3.765625,
+          "url": "https://www.fairfaxobgyn.com/services/allergy-testing"
+        },
+        "context": "ng 24 hour notice of cancellation will be responsible for a $100 no show fee. Any inquiries should be directed to the Billing Department at <PHONE>.\n\"Highly recommend these doctors, midwives, nurses, and team. They are energetic, experienced, knowledgeable, and competent. With this team"
+      },
+      {
+        "id": "fineweb-edu:1c7347578f744b091739c5b6e27c48ca85980c4067e8c79b68b77a80f787d5e0",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.925326943397522,
+          "score": 3.734375,
+          "url": "https://www.eurekalert.org/pub_releases/2014-10/uom-asr100814.php"
+        },
+        "context": "ng of this critical stage of binary evolution,\" Chomiuk said.\nMedia enquiries to:\nMedia Relations Officer\nThe University of Manchester\nTel: <PHONE>\nNotes to editors:\nThe paper: Binary orbits as the driver of gamma-ray emission and mass ejection in classical novae is by L. Chomiuk, J. D."
+      },
+      {
+        "id": "fineweb-edu:8137ba7f4f870a039f71ce39e2b12a7e4cbbba38bd07f43086531e0e2c4024b5",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.9361935257911682,
+          "score": 3.984375,
+          "url": "https://www.devon.gov.uk/educationandfamilies/special-educational-needs-and-disability-send-local-offer/support-for-different-types-of-need/speech-language-and-communication-needs"
+        },
+        "context": "ication. The Trust provides useful information and free resources for parents, practitioners and other professionals. You can phone them on <PHONE>.\nAfasic is a charity that helps children and young people, their families and the professionals working with them. It has a wide variety of"
+      }
+    ],
+    "anneal/stack-edu/mojibake": [
+      {
+        "id": "stack-edu-sql:456a880f30f6ab43999243661ff132a12c60c5f8428668e29440f115daa4dc6f",
+        "metadata": {
+          "blob_id": "15eaf874a52146bec86826030ad3c860ad1b1ac6",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "SQL",
+          "path": "/MealPlan (6).sql",
+          "repo_name": "elai296/epic_meal_planner",
+          "score": 3.0
+        },
+        "context": "our'),\n(893, 151, '1 tbs psyllium husk or ground chia seeds'),\n(894, 151, '90ml / 3 fl oz coconut milk, cream or almond milk'),\n(895, 151, 'Â½ tsp baking soda'),\n(896, 151, '1 tsp cream of tartar'),\n(897, 151, '2 tbs ghee or coconut oil'),\n(898, 151, '2 tsp garlic powder (omit if m"
+      },
+      {
+        "id": "stack-edu-csharp:149ac45cad253bb244954cf9f96e91956e3950171e1f22f0e6fc778904f08c97",
+        "metadata": {
+          "blob_id": "18bb97c599b2506fdfb21ef3319fd40dfe7199d6",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "C#",
+          "path": "/Assets/Scripts/User.cs",
+          "repo_name": "erdenbatuhan/A-Vaila-Ball",
+          "score": 2.6875
+        },
+        "context": "﻿//\n//  User.cs\n//  A Vaila Ball\n//\n//  Created by Batuhan Erden.\n//  Copyright Â© 2016 Batuhan Erden. All rights reserved.\n//\n\nusing UnityEngine;\nusing System.Collections;\n\npublic class User {\n\n    private int id;\n    pri"
+      },
+      {
+        "id": "stack-edu-cpp:84917ab865468f39b719fa8c84bb796c5f19e61372cfb892ec38ac9774d483aa",
+        "metadata": {
+          "blob_id": "3af77db6facffd84da3d4ac3969511d628b20686",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "C++",
+          "path": "/Graphic/collision/boundingbox.h",
+          "repo_name": "sgajaejung/Utility",
+          "score": 2.546875
+        },
+        "context": "#pragma once\n\n\nnamespace graphic\n{\n\n\t// OBB Ãæµ¹¹Ú½º.\n\tclass cBoundingBox\n\t{\n\tpublic:\n\t\tcBoundingBox();\n\t\tcBoundingBox(const cCube &cube);\n\t\tvoid SetBoundingBox(const Vector3 &vMin, cons"
+      }
+    ],
+    "anneal/fineweb-edu/mojibake": [
+      {
+        "id": "fineweb-edu:4af01c59da4ea55e5403aa47a124ce24bab31b3754baf8179a94885c42383ba2",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.970440149307251,
+          "score": 3.359375,
+          "url": "https://www.citeman.com/53-the-human-relations-movement-in-operations.html"
+        },
+        "context": "eans. Increasingly , OR specialists were called in to help the management come up with answers to these new problems.\nCharacteristics of OR\nÂ· OR approaches problem solving and decision making from the total systems perspective\nÂ· OR draws on techniques from varied disciplines such"
+      },
+      {
+        "id": "fineweb-edu:ba8904fc6aa2e842e689b437d35c3278fce724482b0f9b103d2fe87e0f9a9353",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9309237599372864,
+          "score": 3.46875,
+          "url": "https://cellsafe.com/see-the-science/"
+        },
+        "context": "t recent study (January 2013) shows the SAR lowered by over 65% on the iPhone 5 and 80% on the Galaxy S3, with no effect on the mobile phoneâ€™s reception\nRecent test reports:\nFrom the Bodywell Chip Thermal Imaging Report:\nAfter achieving these results,Dr. Nachaat MazehÂ noted: A s"
+      },
+      {
+        "id": "fineweb-edu:6dc6b66f2b8136bc625f1f0cfb21089b5102ac3bef139d89642489ce1e4a4fbd",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.957869827747345,
+          "score": 3.9375,
+          "url": "https://www.citeman.com/2561-the-role-of-assumptions-by-economists.html"
+        },
+        "context": " learn about the world, but instead of being made of plastic, they are most often composed of diagrams and equations. Like a biology teacherâ€™s plastic model, economies models omit many details to allow us to see what is truly important. Just as the biology teacherâ€™s model does "
+      }
+    ],
+    "anneal/stack-edu/phone": [
+      {
+        "id": "stack-edu-typescript:0018f27b415825b96086dea1bfc5238506ca9c4f4a380e782b79da8a2b861d3f",
+        "metadata": {
+          "blob_id": "946daba52c748da566f660d927c36c4ea3c46bdf",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "TypeScript",
+          "path": "/app/src/logger/logger.ts",
+          "repo_name": "techvlad/vector-elasticsearch-grafana",
+          "score": 2.765625
+        },
+        "context": " context, traceId, message, stack }, message);\n  }\n\n  static getBootstrapLogger(\n  ): Logger {\n    return new Logger(\n      () => '00000000-<PHONE>-000000000000',\n      optionsOrStream,\n    );\n  }\n}\n"
+      },
+      {
+        "id": "stack-edu-java:55d03ca3e5508c5fb3b1d7c0025a3e1e3e76790a7465fe4e43635200300509ae",
+        "metadata": {
+          "blob_id": "8bd742f79fc6e8367d752a52c105e7c2417dba93",
+          "detected_licenses": [
+            "Apache-2.0"
+          ],
+          "int_score": 2,
+          "language": "Java",
+          "path": "/examples/quickstart/src/main/java/quickstart/ReadmeSnippets.java",
+          "repo_name": "sunsofterp/okta-sdk-java",
+          "score": 1.7265625
+        },
+        "context": "id enrollUserInFactor() {\n        SmsFactor smsFactor = client.instantiate(SmsFactor.class);\n        smsFactor.getProfile().setPhoneNumber(\"<PHONE>\");\n        user.addFactor(smsFactor);\n    }\n\n    private void activateFactor() {\n        Factor factor = user.getFactor(\"factorId\");\n      "
+      },
+      {
+        "id": "stack-edu-ruby:3f259392832a7cb44c59b3a951378dd29c8dba5e4ddbeb1cc3ee03fb2dce5425",
+        "metadata": {
+          "blob_id": "7fc16dcdef7d8bc3f0db1a5e41d7adb36aa752f4",
+          "detected_licenses": [
+            "MIT"
+          ],
+          "int_score": 3,
+          "language": "Ruby",
+          "path": "/app/helpers/stash_engine/link_generator.rb",
+          "repo_name": "CDL-Dryad/dryad-app",
+          "score": 2.90625
+        },
+        "context": "xt_and_link\n    end\n\n    def self.handle(value)\n      # handle urls look like http://hdl.handle.net/2027.42/67268 sometimes.  Also hdl:1839/<PHONE>-0009-3C7E-F\n      # it seems like they do not represent them like handle:/2027/67268 or anything that I can find, but as full urls\n      # "
+      }
+    ],
+    "anneal/finemath-4plus/phone": [
+      {
+        "id": "finemath-4plus:76b830fa557df80bbf70d2571fc6752ff451df893704e45f4262335a915b36eb",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9140429496765137,
+          "score": 3.53125,
+          "url": "https://www.askiitians.com/forums/Mechanics/five-solids-are-shown-in-cross-section-in-fig-the_119644.htm"
+        },
+        "context": "#### Thank you for registering.\n\nOne of our academic counsellors will contact you within 1 working day.\n\nClick to Chat\n\n<PHONE>\n\n+91 7353221155\n\nCART 0\n\n• 0\nMY CART (5)\n\nUse Coupon: CART20 and get 20% off on all online Study Material\n\nITEM\nDETAILS\nMRP\nDISCOUNT\nFINAL "
+      },
+      {
+        "id": "finemath-4plus:1dc3fb5fed3994950dc7a4d0dbacac4056f22b350530306c0f037f9a89b5c57b",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.7974931001663208,
+          "score": 3.546875,
+          "url": "http://www.docstoc.com/docs/91634531/15-LADDER-LOGIC-FUNCTIONS"
+        },
+        "context": "1\nreal_1     45                         45\nreal_2     0                          180\nreal_3     0                          0.785\nbcd_0      <PHONE> 0000        <PHONE> 1000          these are shown in\nbcd_1      <PHONE> 0011        <PHONE> 0011          binary BCD form\n\nFigure 210      "
+      },
+      {
+        "id": "finemath-4plus:2c5fa4c18a9185b4ed06f686c43f1a9cb73e221809c40bfa4059b4154dec795b",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.8314120769500732,
+          "score": 4.3125,
+          "url": "https://www.easynotecards.com/notecard_set/53437"
+        },
+        "context": " (in seconds) are listed below. The design of the study justifies the assumption that the sample can be treated as a simple random sample.\n\n<PHONE> <PHONE> <PHONE> <PHONE>\n\nUse the data to construct a 99​% confidence interval estimate of µ​, the mean duration of game play.\n\n3983.0 < µ <"
+      }
+    ],
+    "anneal/fineweb-edu/ip_address": [
+      {
+        "id": "fineweb-edu:18bad99e07b7652fb80e6b3f40641fd226c90dbcf23da31ee717f7bd8bda7af1",
+        "metadata": {
+          "int_score": 4,
+          "language": "en",
+          "language_score": 0.9653688669204712,
+          "score": 3.5,
+          "url": "https://hostingpear.com/terminology/aaaa-records/"
+        },
+        "context": "groups of hexadecimal numbers i.e. this kind of records use digits from 0 to 9 and letters from A to F. A good example of an AAAA record is <IP_ADDRESS> and this format is designed for a substantially greater number of IPs when compared with the IPv4 format."
+      },
+      {
+        "id": "fineweb-edu:4f50391993b1e9746352dd4047307671f07d9dbc0668809ad156bf329d994e0a",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9035065174102783,
+          "score": 3.296875,
+          "url": "http://metafor.ltas.ulg.ac.be/dokuwiki/applications/ale/machining"
+        },
+        "context": " The model could be highly improved with an appropriate cracking model.\napplications/ale/machining.txt · Last modified: 2016/03/30 15:23 by <IP_ADDRESS>"
+      },
+      {
+        "id": "fineweb-edu:70950f974115b6f03f9d7c53c56206126c8e0cdfac3b871b7c0d21bdb8db7f40",
+        "metadata": {
+          "int_score": 3,
+          "language": "en",
+          "language_score": 0.9481300711631775,
+          "score": 3.34375,
+          "url": "http://www.prb.org/Publications/Articles/2010/suicides.aspx"
+        },
+        "context": "ted States,\" Journal of Adolescent Health 39 (2006): 305-17.\n- Data from the Centers for Disease Control and Prevention, accessed at http://<IP_ADDRESS>/HDI/TableViewer/tableview.aspx, on Oct. 26, 2010.\n- S.K. Goldsmith et al., eds., Reducing Suicide: 52-54.\n- U.S. Army, Health Promotion, Ri"
+      }
+    ],
+    "anneal/finemath-4plus/ip_address": [
+      {
+        "id": "finemath-4plus:1dc3fb5fed3994950dc7a4d0dbacac4056f22b350530306c0f037f9a89b5c57b",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.7974931001663208,
+          "score": 3.546875,
+          "url": "http://www.docstoc.com/docs/91634531/15-LADDER-LOGIC-FUNCTIONS"
+        },
+        "context": " six weights. This section will focus on\ntechniques that manipulate groups of data organized in arrays, also called blocks in the manuals.\n\n<IP_ADDRESS> - Statistics\n\nFunctions are available that allow statistical calculations. These functions are listed in Figure\n211. When A becomes true th"
+      },
+      {
+        "id": "finemath-4plus:c4382a71e9d4e05d3a398f66c7dfa8fafad9ea0204c773df69a491e9b7f3344c",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.9142884016036987,
+          "score": 3.5,
+          "url": "http://cat.boffosocko.com/2015/08/remark-about-5-1-1-13/"
+        },
+        "context": "# Remark about <IP_ADDRESS>\n\nThe author is asking about Homomorphism of FLin. In section 4.4.4 he talks about morphism of orders. If s1 <= s2 then f(s1) <= f(s2). Also"
+      },
+      {
+        "id": "finemath-4plus:0c0bb3d7c35bf1a0403837f95cbda869def67a36171cfc57af5da62f19e31cb2",
+        "metadata": {
+          "int_score": 4,
+          "language_score": 0.3328285813331604,
+          "score": 3.6875,
+          "url": "http://www.cs.utexas.edu/users/flame/laff/alaff-beta/chapter06-initial-insights.html"
+        },
+        "context": "d by\n\n\\begin{equation*} \\kappa := ( \\chi_0 \\psi_0 + \\chi_1 \\psi_1 ) + \\chi_2 \\psi_2. \\end{equation*}\n\nEmploy the SCM given in Subsubsection <IP_ADDRESS>, to derive a result similar to that given in (6.3.1).\n\nwhere $\\vert \\epsilon_{*}^{(0)} \\vert , \\vert \\epsilon_{*}^{(1)} \\vert, \\vert \\epsil"
+      }
+    ],
+    "anneal/stack-edu/ip_address": [
+      {
+        "id": "stack-edu-python:ecc3345b572efc01b4d6a5be671b6e6117bf8d4aaeabad12eb80eca1f5c79ccc",
+        "metadata": {
+          "blob_id": "5849576132c0d77baae374f9467dc3f1a9065ca7",
+          "detected_licenses": [
+            "Apache-2.0"
+          ],
+          "int_score": 3,
+          "language": "Python",
+          "path": "/examples/get_and_put_complex.py",
+          "repo_name": "isabella232/ignite-python-thin-client",
+          "score": 2.65625
+        },
+        "context": "ignite import Client\nfrom pyignite.datatypes import CollectionObject, MapObject, ObjectArrayObject\n\n\nclient = Client()\nwith client.connect('<IP_ADDRESS>', 10800):\n    my_cache = client.get_or_create_cache('my cache')\n\n    value = OrderedDict([(1, 'test'), ('key', 2.0)])\n\n    # saving ordered"
+      },
+      {
+        "id": "stack-edu-java:42adc03e84e97390841799f716d2f45dc928b0368da9f0c58685536dc9f11290",
+        "metadata": {
+          "blob_id": "257706cba5f9de053c84f54b1a40bd8da8ed94fd",
+          "detected_licenses": [
+            "Apache-2.0"
+          ],
+          "int_score": 2,
+          "language": "Java",
+          "path": "/feilong-lib/feilong-lib-commons-net/src/main/java/com/feilong/lib/net/ftp/FTP.java",
+          "repo_name": "ifeilong/feilong",
+          "score": 2.25
+        },
+        "context": " }\n\n    /***\n     * A convenience method to send the FTP EPRT command to the server,\n     *\n     * Examples:\n     * <ul>\n     * <li>EPRT |1|<IP_ADDRESS>|6275|</li>\n     * <li>EPRT |2|<IP_ADDRESS>|5282|</li>\n     * </ul>\n     *\n     * @see \"http://www.faqs.org/rfcs/rfc2428.html\" 2.2\n     ***/"
+      },
+      {
+        "id": "stack-edu-javascript:811292c2d08860937123206b8bcacc15f6d3c2c2318f8aab4efe773a088074e9",
+        "metadata": {
+          "blob_id": "2ddf8a1e57c8249a33998497968e326017281f2c",
+          "detected_licenses": [
+            "Apache-2.0"
+          ],
+          "int_score": 3,
+          "language": "JavaScript",
+          "path": "/client/src/components/manager.js",
+          "repo_name": "DankGamesStudios/hacktm2018",
+          "score": 2.671875
+        },
+        "context": ";\n        msg.g_id = this.gameId;\n        this.s.send(JSON.stringify(msg));\n    }\n\n    createSocket() {\n        let s = new WebSocket('ws://<IP_ADDRESS>:8100/');\n        // let s = new WebSocket('ws://localhost:8000/');\n        this.s = s;\n        s.addEventListener('error', function (m) {\n "
+      }
+    ],
+    "anneal/wikipedia-en/phone": [
+      {
+        "id": "wikipedia-en:4f291cde16294ae1474a9df5926a4957f4ead3842f5c1e7eaae0ce8c869ed5cf",
+        "metadata": {
+          "id": "6615622",
+          "title": "List of Olympic medalists in taekwondo",
+          "url": "https://en.wikipedia.org/wiki/List%20of%20Olympic%20medalists%20in%20taekwondo"
+        },
+        "context": "s per year\n\nSee also\nWorld Taekwondo Championships\nWorld Cup Taekwondo Team Championships\nLists of Olympic medalists\n\nReferences\nGeneral\n \n <PHONE>\n \nSpecific\n\nTaekwondo\nTaekwondo at the Summer Olympics\n\nLists of taekwondo practitioners"
+      },
+      {
+        "id": "wikipedia-en:1a5b0a73ca45732960dc36487c35145bb8c3df4a3c6a78ff628e06d695c76aae",
+        "metadata": {
+          "id": "6698584",
+          "title": "Women writers",
+          "url": "https://en.wikipedia.org/wiki/Women%20writers"
+        },
+        "context": "bly of women writers from the USSR, the United States, and France\n\" The Persephone Book of Short Stories,\" Persephone Books Ltd. 2012, ISBN <PHONE>-905 is a collection of short stories written by women 1909-1986.\n\nNotes\n\nReferences\n\n .\n\n \nWomen and the arts"
+      },
+      {
+        "id": "wikipedia-en:30ccb8a40686fc63512829cf9409dddf5b5e6c5f4e1d6d3b319a6389eda5016a",
+        "metadata": {
+          "id": "6717193",
+          "title": "Compacted oxide layer glaze",
+          "url": "https://en.wikipedia.org/wiki/Compacted%20oxide%20layer%20glaze"
+        },
+        "context": "rthumbria University (1997)\n J.F. Archard and W. Hirst – The Wear of Metals under Unlubricated Conditions, Proc Royal Society London, A 236 <PHONE>\n J.F. Archard and W. Hirst – An Examination of a Mild Wear Process Proc. Royal Society London, A 238 <PHONE>\n J.K. Lancaster – The Formatio"
+      }
+    ],
+    "anneal/wikipedia-en/ip_address": [
+      {
+        "id": "wikipedia-en:65a49602039a44066faa8fbb0056a805c2e1e5a0bea3cabaf3d12968484dc320",
+        "metadata": {
+          "id": "6657196",
+          "title": "Oracle Designer",
+          "url": "https://en.wikipedia.org/wiki/Oracle%20Designer"
+        },
+        "context": "ber was 6.5.  The production release was changed to 6i to keep in sync with the Oracle Developer version name\n\nDesigner 9i\n\nDesigner 10gR2 (<IP_ADDRESS>) – this was the last release of Designer\n\nPublications\n\nReferences\n\nExternal links\n Tutorial for Designer/2000\n Oracle Designer Tutorial: C"
+      },
+      {
+        "id": "wikipedia-en:c62e662a67ba6ac02fccb45f1618217db6c5ce5c860043f0b8546aef1b7da33c",
+        "metadata": {
+          "id": "6806336",
+          "title": "Ethanol metabolism",
+          "url": "https://en.wikipedia.org/wiki/Ethanol%20metabolism"
+        },
+        "context": "hanol is oxidized to acetaldehyde using NAD+, mainly via the hepatic enzyme alcohol dehydrogenase IB (class I), beta polypeptide (ADH1B, EC <IP_ADDRESS>). The gene coding for this enzyme is located on chromosome 4, locus. The enzyme encoded by this gene is a member of the alcohol dehydrogena"
+      },
+      {
+        "id": "wikipedia-en:42de6ba90982355e3f967cc2ad9926ee1199efb646429b33e845378fa952b260",
+        "metadata": {
+          "id": "6918116",
+          "title": "Welding helmet",
+          "url": "https://en.wikipedia.org/wiki/Welding%20helmet"
+        },
+        "context": " Z49.1.7.2.2.10 specifies that \"all filter lenses and plates shall meet the test for transmission of radiant energy prescribed in paragraph <IP_ADDRESS> of the Safety Code for Head, Eye and Respiratory Protection, USA Standard Z2.1-1959\".\n\nAs of 2023, OSHA's website provides standards for mi"
+      }
+    ]
+  },
+  "runtime_seconds": 31.928996086120605,
+  "peak_rss_mib": 1299.37890625
+}
