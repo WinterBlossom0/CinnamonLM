@@ -1,12 +1,12 @@
 # Task: resume a language-model training run on Modal
 
-You are an agent working for a person who has a Modal account. Your goal is to continue a paused training run from update 18,886 (the end of epoch 1 of 3) to update 37,772 (the end of epoch 2) on one Modal B200 GPU, then download the results and report. Train to update 56,658 (epochs 2 and 3) only if your person asks for it.
+You are an agent working for a person who has a Modal account. Your goal is to continue a paused training run from update 18,886 (the end of epoch 1 of 3) to update 37,772 (the end of epoch 2) on one Modal B200 GPU, then download the results and report. Train exactly one epoch: always stop at update 37,772 and never continue to epoch 3, even if asked, because the run's owner plans each epoch separately.
 
 Keep working until every step below is done and checked; stop to ask your person only where a step says so or when you cannot go on without them. When the run is done and checked, report and stop. Do not change the code, add features or run anything that this file does not list.
 
 ## Cost and time
 
-- Epoch 2 costs about 25 USD and takes about 3.3 hours (18,886 updates at about 0.62 s each, plus about 5 minutes of startup). Epochs 2 and 3 together cost about 50 USD and take about 6.6 hours.
+- Epoch 2 costs about 25 USD and takes about 3.3 hours (18,886 updates at about 0.62 s each, plus about 5 minutes of startup).
 - Before step 4 starts the GPU, tell your person this cost and get a yes, because the money is theirs.
 
 ## Rules, with their reasons
@@ -56,7 +56,7 @@ cd cinnamon_lm
 modal run --detach cloud/modal_app.py --train mini_e1 --options="--stop-at 37772"
 ```
 
-For epochs 2 and 3 together, use `--stop-at 56658`. The command streams the log; run it in the background and keep its output in a file. `--detach` keeps the run alive when the local command ends. The printed URL contains the app ID (`ap-...`).
+Always use `--stop-at 37772`, never a larger value. The command streams the log; run it in the background and keep its output in a file. `--detach` keeps the run alive when the local command ends. The printed URL contains the app ID (`ap-...`).
 
 Check within the first 10 minutes:
 - The first log line starts with `{'start': 18886, 'per_update': 48, 'length': 2048, 'seed': 0, ...`. Any other `start` value means the checkpoint was not found: stop the app and recheck step 3.
